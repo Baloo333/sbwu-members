@@ -4,7 +4,7 @@
   "createdFrom": "Combined workbook, Member Register sheet",
   "created": "2026-12-12",
   "lastSaved": "2026-12-12",
-  "version": 20
+  "version": 21
  },
  "workers": [
   {
@@ -5041,8 +5041,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-12T10:21:27.094Z"
    }
   },
   {
@@ -5877,8 +5878,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-12T10:21:35.363Z"
    }
   },
   {
@@ -5987,8 +5989,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-12T10:21:43.948Z"
    }
   },
   {
@@ -18854,6 +18857,38 @@
    "name": "HUSSAIN LATHEEF",
    "department": "HOUSEKEEPING",
    "detail": "Membership No → Yes"
+  },
+  {
+   "at": "2026-12-12T10:21:27.094Z",
+   "action": "petition",
+   "id": "2199",
+   "name": "AIMAN AHMED",
+   "department": "FINANCE",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-12T10:21:35.363Z",
+   "action": "petition",
+   "id": "2334",
+   "name": "AHMED JAZLAAN",
+   "department": "HOUSEKEEPING",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-12T10:21:41.882Z",
+   "action": "petition",
+   "id": "2359",
+   "name": "ALI MAHID",
+   "department": "HOUSEKEEPING",
+   "detail": "Petition: not contacted, not yet → contacted, not yet"
+  },
+  {
+   "at": "2026-12-12T10:21:43.948Z",
+   "action": "petition",
+   "id": "2359",
+   "name": "ALI MAHID",
+   "department": "HOUSEKEEPING",
+   "detail": "Petition: contacted, not yet → contacted, signed"
   }
  ]
 }
