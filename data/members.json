@@ -4,7 +4,7 @@
   "createdFrom": "Combined workbook, Member Register sheet",
   "created": "2026-12-12",
   "lastSaved": "2026-12-12",
-  "version": 5
+  "version": 6
  },
  "workers": [
   {
@@ -9743,8 +9743,8 @@
    "hireDate": "2025-11-05",
    "union": "No",
    "employmentType": "Permanent",
-   "status": "Active",
-   "leftDate": "",
+   "status": "Left",
+   "leftDate": "2026-12-12",
    "notes": "",
    "gender": "Female",
    "genderSource": "you",
@@ -14060,6 +14060,15 @@
    "id": "1584",
    "name": "IBRAHIM ATHIF",
    "department": "HOUSEKEEPING",
+   "detail": "Left 2026-12-12",
+   "wasMember": false
+  },
+  {
+   "at": "2026-12-12T09:47:13.981Z",
+   "action": "leaver",
+   "id": "2755",
+   "name": "MEI LIN WONG",
+   "department": "EXECUTIVE OFFICE",
    "detail": "Left 2026-12-12",
    "wasMember": false
   }
