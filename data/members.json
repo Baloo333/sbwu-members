@@ -4,7 +4,7 @@
   "createdFrom": "Combined workbook, Member Register sheet",
   "created": "2026-12-12",
   "lastSaved": "2026-12-12",
-  "version": 15
+  "version": 16
  },
  "workers": [
   {
@@ -67,7 +67,7 @@
    "leftDate": "",
    "notes": "Same name as ID 2206 (different person, see Data Issues)",
    "gender": "Male",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -353,7 +353,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Male",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -375,7 +375,7 @@
    "leftDate": "",
    "notes": "Same name as ID 1125 (different person, see Data Issues)",
    "gender": "Male",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -441,7 +441,7 @@
    "leftDate": "",
    "notes": "Same name as ID 2148 (different person, see Data Issues)",
    "gender": "Male",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -529,7 +529,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Male",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -573,7 +573,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Male",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -815,7 +815,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Male",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -1959,7 +1959,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Male",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -2399,7 +2399,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Male",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -3147,7 +3147,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Male",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -3323,7 +3323,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Male",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -3785,7 +3785,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Male",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -3917,7 +3917,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Male",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -4093,7 +4093,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Male",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -4137,7 +4137,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Male",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -4731,7 +4731,7 @@
    "leftDate": "",
    "notes": "Same name as ID 451 (different person, see Data Issues)",
    "gender": "Male",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -7745,7 +7745,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Male",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -7811,7 +7811,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Male",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -8669,7 +8669,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Male",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -9197,7 +9197,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Male",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -9615,7 +9615,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Male",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -9967,7 +9967,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Male",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -10231,7 +10231,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Male",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -17822,6 +17822,190 @@
    "id": "C0270",
    "name": "SAFIQUL",
    "department": "FOOD & BEVERAGE - SERVICE",
+   "detail": "Gender: Male (guess) → Male"
+  },
+  {
+   "at": "2026-12-12T10:11:14.496Z",
+   "action": "edited",
+   "id": "2568",
+   "name": "HASSAN SHAFEEU",
+   "department": "LIFE",
+   "detail": "Gender: Male (guess) → Male"
+  },
+  {
+   "at": "2026-12-12T10:11:15.071Z",
+   "action": "edited",
+   "id": "2772",
+   "name": "HASSAN RAZEE",
+   "department": "LIFE",
+   "detail": "Gender: Male (guess) → Male"
+  },
+  {
+   "at": "2026-12-12T10:11:15.496Z",
+   "action": "edited",
+   "id": "1098",
+   "name": "HASSAN MOHAMED RASHEED",
+   "department": "LIFE",
+   "detail": "Gender: Male (guess) → Male"
+  },
+  {
+   "at": "2026-12-12T10:11:15.992Z",
+   "action": "edited",
+   "id": "2786",
+   "name": "FAHUDU ABDUL LATHEEF",
+   "department": "LIFE",
+   "detail": "Gender: Male (guess) → Male"
+  },
+  {
+   "at": "2026-12-12T10:11:16.419Z",
+   "action": "edited",
+   "id": "2720",
+   "name": "CRISPEN FUNGAI MUZANYA",
+   "department": "LIFE",
+   "detail": "Gender: Male (guess) → Male"
+  },
+  {
+   "at": "2026-12-12T10:11:16.908Z",
+   "action": "edited",
+   "id": "2745",
+   "name": "ALI SHAMIU",
+   "department": "LIFE",
+   "detail": "Gender: Male (guess) → Male"
+  },
+  {
+   "at": "2026-12-12T10:11:17.340Z",
+   "action": "edited",
+   "id": "2578",
+   "name": "ALI SHAIN",
+   "department": "LIFE",
+   "detail": "Gender: Male (guess) → Male"
+  },
+  {
+   "at": "2026-12-12T10:11:17.768Z",
+   "action": "edited",
+   "id": "2051",
+   "name": "ALI SHAFFAF",
+   "department": "LIFE",
+   "detail": "Gender: Male (guess) → Male"
+  },
+  {
+   "at": "2026-12-12T10:11:18.143Z",
+   "action": "edited",
+   "id": "405",
+   "name": "ALI RIZA",
+   "department": "LIFE",
+   "detail": "Gender: Male (guess) → Male"
+  },
+  {
+   "at": "2026-12-12T10:11:18.584Z",
+   "action": "edited",
+   "id": "2148",
+   "name": "ALI NASEER",
+   "department": "LIFE",
+   "detail": "Gender: Male (guess) → Male"
+  },
+  {
+   "at": "2026-12-12T10:11:18.967Z",
+   "action": "edited",
+   "id": "451",
+   "name": "ALI NASEER",
+   "department": "LIFE",
+   "detail": "Gender: Male (guess) → Male"
+  },
+  {
+   "at": "2026-12-12T10:11:23.927Z",
+   "action": "edited",
+   "id": "2004",
+   "name": "ABDULLA SHAHEER",
+   "department": "LIFE",
+   "detail": "Gender: Male (guess) → Male"
+  },
+  {
+   "at": "2026-12-12T10:11:24.287Z",
+   "action": "edited",
+   "id": "76",
+   "name": "ABOOBAKURU YOOSUF",
+   "department": "LIFE",
+   "detail": "Gender: Male (guess) → Male"
+  },
+  {
+   "at": "2026-12-12T10:11:24.847Z",
+   "action": "edited",
+   "id": "1322",
+   "name": "ADAM NIZAM",
+   "department": "LIFE",
+   "detail": "Gender: Male (guess) → Male"
+  },
+  {
+   "at": "2026-12-12T10:11:25.439Z",
+   "action": "edited",
+   "id": "2037",
+   "name": "AHMED ARIF",
+   "department": "LIFE",
+   "detail": "Gender: Male (guess) → Male"
+  },
+  {
+   "at": "2026-12-12T10:11:25.823Z",
+   "action": "edited",
+   "id": "1864",
+   "name": "AHMED ASFAAM",
+   "department": "LIFE",
+   "detail": "Gender: Male (guess) → Male"
+  },
+  {
+   "at": "2026-12-12T10:11:26.375Z",
+   "action": "edited",
+   "id": "392",
+   "name": "AHMED DIDI",
+   "department": "LIFE",
+   "detail": "Gender: Male (guess) → Male"
+  },
+  {
+   "at": "2026-12-12T10:11:26.801Z",
+   "action": "edited",
+   "id": "777",
+   "name": "AHMED HILMY",
+   "department": "LIFE",
+   "detail": "Gender: Male (guess) → Male"
+  },
+  {
+   "at": "2026-12-12T10:11:27.207Z",
+   "action": "edited",
+   "id": "489",
+   "name": "AHMED RASHEED HUSSAIN",
+   "department": "LIFE",
+   "detail": "Gender: Male (guess) → Male"
+  },
+  {
+   "at": "2026-12-12T10:11:27.608Z",
+   "action": "edited",
+   "id": "1985",
+   "name": "AHMED SAEED",
+   "department": "LIFE",
+   "detail": "Gender: Male (guess) → Male"
+  },
+  {
+   "at": "2026-12-12T10:11:28.022Z",
+   "action": "edited",
+   "id": "1820",
+   "name": "AHMED THASNEEM",
+   "department": "LIFE",
+   "detail": "Gender: Male (guess) → Male"
+  },
+  {
+   "at": "2026-12-12T10:11:28.431Z",
+   "action": "edited",
+   "id": "2670",
+   "name": "ALI MIQDAD",
+   "department": "LIFE",
+   "detail": "Gender: Male (guess) → Male"
+  },
+  {
+   "at": "2026-12-12T10:11:30.415Z",
+   "action": "edited",
+   "id": "1522",
+   "name": "ABDUL LATHEEF ALI",
+   "department": "LIFE",
    "detail": "Gender: Male (guess) → Male"
   }
  ]
