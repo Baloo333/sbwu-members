@@ -4,7 +4,7 @@
   "createdFrom": "Combined workbook, Member Register sheet",
   "created": "2026-12-12",
   "lastSaved": "2026-12-12",
-  "version": 19
+  "version": 20
  },
  "workers": [
   {
@@ -2833,7 +2833,7 @@
    "nationality": "MALDIVES",
    "localForeign": "Local",
    "hireDate": "2014-09-05",
-   "union": "No",
+   "union": "Yes",
    "employmentType": "Permanent",
    "status": "Active",
    "leftDate": "",
@@ -11545,7 +11545,7 @@
    "nationality": "MALDIVES",
    "localForeign": "Local",
    "hireDate": "2020-09-01",
-   "union": "Not recorded",
+   "union": "No",
    "employmentType": "Casual",
    "status": "Active",
    "leftDate": "",
@@ -13745,28 +13745,6 @@
    "nationality": "MALDIVES",
    "localForeign": "Local",
    "hireDate": "2026-10-10",
-   "union": "Not recorded",
-   "employmentType": "Casual",
-   "status": "Active",
-   "leftDate": "",
-   "notes": "Union status not recorded for casual workers",
-   "gender": "Female",
-   "genderSource": "you",
-   "petition": {
-    "contacted": false,
-    "signature": ""
-   }
-  },
-  {
-   "id": "C0340",
-   "name": "AISHATH HIBA ABDULLA JABIR",
-   "department": "LIFE",
-   "subDepartment": "",
-   "position": "SEASONAL KIDS CLUB ATTENDANT",
-   "level": "CASUAL",
-   "nationality": "MALDIVES",
-   "localForeign": "Local",
-   "hireDate": "2026-10-19",
    "union": "Not recorded",
    "employmentType": "Casual",
    "status": "Active",
@@ -18850,6 +18828,31 @@
    "id": "2499",
    "name": "FATHIMATH JILAAU NASHEED",
    "department": "FOOD & BEVERAGE - PRODUCTION",
+   "detail": "Membership No → Yes"
+  },
+  {
+   "at": "2026-12-12T10:18:10.095Z",
+   "action": "deleted",
+   "id": "C0340",
+   "name": "AISHATH HIBA ABDULLA JABIR",
+   "department": "LIFE",
+   "detail": "Record removed",
+   "wasMember": false
+  },
+  {
+   "at": "2026-12-12T10:18:32.216Z",
+   "action": "edited",
+   "id": "2127",
+   "name": "AISHATH AZHOORA AHMED",
+   "department": "SONEVA NAMOONA",
+   "detail": "Membership Not recorded → No"
+  },
+  {
+   "at": "2026-12-12T10:19:13.980Z",
+   "action": "union_join",
+   "id": "1653",
+   "name": "HUSSAIN LATHEEF",
+   "department": "HOUSEKEEPING",
    "detail": "Membership No → Yes"
   }
  ]
