@@ -2,26 +2,42 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b4f55">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>SBWU Member Register</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="topbar">
   <div class="brand">
-    <h1>SBWU Member Register</h1>
-    <span id="saveState" class="pill">Loading…</span>
+    <div class="logo" aria-hidden="true">SB</div>
+    <div class="brandtext">
+      <h1>SBWU Members</h1>
+      <span id="saveState" class="pill">Loading…</span>
+    </div>
   </div>
-  <nav class="tabs" role="tablist">
-    <button class="tab active" data-tab="dashboard" role="tab">Dashboard</button>
-    <button class="tab" data-tab="workers" role="tab">Workers</button>
-    <button class="tab" data-tab="activity" role="tab">Activity</button>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button class="tab active" data-tab="dashboard" role="tab">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4v9zm0 7h6v-5H4v5zm10 0h6v-9h-6v9zm0-16v5h6V4h-6z"/></svg><span>Dashboard</span></button>
+    <button class="tab" data-tab="workers" role="tab">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zm-8 0a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zm0 2c-2.7 0-8 1.3-8 4v3h16v-3c0-2.7-5.3-4-8-4zm8 0c-.3 0-.7 0-1.1.1 1.3.9 2.1 2.2 2.1 3.9v3h7v-3c0-2.7-5.3-4-8-4z"/></svg><span>Workers</span></button>
+    <button class="tab" data-tab="petition" role="tab">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-3.2 16.2-3.5-3.5 1.4-1.4 2.1 2.1 4.6-4.6 1.4 1.4-6 6zM13 9V3.5L18.5 9H13z"/></svg><span>Petition</span></button>
+    <button class="tab" data-tab="activity" role="tab">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3a9 9 0 0 0-9 9H1l3.9 3.9L9 12H6a7 7 0 1 1 2.1 5l-1.4 1.4A9 9 0 1 0 13 3zm-1 5v5l4.3 2.5.7-1.2-3.5-2.1V8H12z"/></svg><span>Activity</span></button>
   </nav>
   <div class="actions">
-    <button id="btnSave" class="primary" title="Commit the register to the GitHub repository">Save to GitHub</button>
-    <button id="btnDownload" title="Download members.json to upload by hand">Download data</button>
-    <button id="btnSettings" title="GitHub connection settings">Settings</button>
+    <button id="btnSave" class="savebtn" title="Commit the register to the GitHub repository">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 10A7.5 7.5 0 0 0 5.3 8 6 6 0 0 0 6 20h13a5 5 0 0 0 .4-10zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg><span>Save to GitHub</span></button>
+    <button id="btnMenu" class="iconbtn" aria-label="More" aria-haspopup="true" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg></button>
+    <div id="menu" class="menu hidden" role="menu">
+      <button id="btnDownload" role="menuitem">Download data (members.json)</button>
+      <button id="btnSettings" role="menuitem">GitHub settings</button>
+    </div>
   </div>
 </header>
 
@@ -31,10 +47,14 @@
   <!-- DASHBOARD -->
   <section id="tab-dashboard" class="panel">
     <div class="kpis" id="kpis"></div>
+    <div class="card accent">
+      <div class="cardhead"><h2>Beard petition</h2><button class="link" data-goto="petition">Open list ›</button></div>
+      <div id="dashPetition"></div>
+    </div>
     <div class="grid2">
       <div class="card">
         <h2>Membership movement</h2>
-        <p class="muted small">From the activity log in this register. Counts start when the app was first used.</p>
+        <p class="muted small">From the activity log. Counts start when the app was first used.</p>
         <div id="movement"></div>
       </div>
       <div class="card">
@@ -46,58 +66,108 @@
     </div>
     <div class="card">
       <h2>By department</h2>
-      <p class="muted small">Active workers only. Click a department to open its workers.</p>
+      <p class="muted small">Active workers. Tap a department to open its workers.</p>
       <div id="byDept"></div>
     </div>
   </section>
 
   <!-- WORKERS -->
   <section id="tab-workers" class="panel hidden">
-    <div class="toolbar">
-      <input id="q" type="search" placeholder="Search name, ID, position…" aria-label="Search">
-      <select id="fDept" aria-label="Department"></select>
-      <select id="fLevel" aria-label="Level"></select>
-      <select id="fLF" aria-label="Local or foreign"></select>
-      <select id="fUnion" aria-label="Membership"></select>
-      <select id="fType" aria-label="Employment type"></select>
-      <select id="fStatus" aria-label="Status"></select>
-      <button id="btnClear" class="link">Clear filters</button>
+    <div class="searchbar">
+      <input id="q" type="search" placeholder="Search name, ID, position…" aria-label="Search workers">
+      <button class="filterbtn" data-toggle="#wFilters" aria-expanded="false">Filters <span class="badge hidden" id="wFCount"></span></button>
     </div>
-    <div class="toolbar">
-      <span id="count" class="muted"></span>
+    <div id="wFilters" class="filterpanel hidden">
+      <label>Department<select id="fDept"></select></label>
+      <label>Membership<select id="fUnion"></select></label>
+      <label>Level<select id="fLevel"></select></label>
+      <label>Local / foreign<select id="fLF"></select></label>
+      <label>Nationality<select id="fNat"></select></label>
+      <label>Gender<select id="fGender"></select></label>
+      <label>Employment type<select id="fType"></select></label>
+      <label>Status<select id="fStatus"></select></label>
+      <label>Sort by<select id="wSort">
+        <option value="name">Name A to Z</option>
+        <option value="id">Worker ID</option>
+        <option value="department">Department</option>
+        <option value="union:desc">Members first</option>
+        <option value="hireDate">Hire date, oldest first</option>
+        <option value="years:desc">Years of service, most first</option>
+        <option value="position">Position</option>
+      </select></label>
+      <div class="fpbtns"><button id="btnClear" class="ghost">Clear filters</button><button class="ghost" data-toggle="#wFilters">Done</button></div>
+    </div>
+    <div class="listbar">
+      <span id="count" class="muted small"></span>
       <span class="spacer"></span>
       <button id="btnAdd" class="primary">+ Add joiner</button>
-      <button id="btnCSV">Export CSV</button>
-      <button id="btnXLSX">Export Excel</button>
+      <button id="btnXLSX" class="ghost">Excel</button>
+      <button id="btnCSV" class="ghost">CSV</button>
     </div>
-    <div class="tablewrap">
-      <table id="tbl">
-        <thead><tr>
-          <th data-sort="union" class="c">Member</th>
-          <th data-sort="id">ID</th>
-          <th data-sort="name">Name</th>
-          <th data-sort="department">Department</th>
-          <th data-sort="position">Position</th>
-          <th data-sort="level">Level</th>
-          <th data-sort="nationality">Nationality</th>
-          <th data-sort="localForeign">Local / Foreign</th>
-          <th data-sort="hireDate">Hire date</th>
-          <th data-sort="years" class="r">Years</th>
-          <th data-sort="employmentType">Type</th>
-          <th></th>
-        </tr></thead>
-        <tbody></tbody>
-      </table>
+    <div id="wList" class="list"></div>
+  </section>
+
+  <!-- PETITION -->
+  <section id="tab-petition" class="panel hidden">
+    <div class="card accent">
+      <div class="cardhead"><h2>Beard petition</h2><span id="pScope" class="muted small"></span></div>
+      <div id="pSummary"></div>
     </div>
+    <div id="pNotice" class="notice hidden"></div>
+    <div class="searchbar">
+      <input id="pq" type="search" placeholder="Search name, ID, position…" aria-label="Search petition list">
+      <button class="filterbtn" data-toggle="#pFilters" aria-expanded="false">Filters <span class="badge hidden" id="pFCount"></span></button>
+    </div>
+    <div id="pFilters" class="filterpanel hidden">
+      <label>Gender<select id="pGender"></select></label>
+      <label>Department<select id="pDept"></select></label>
+      <label>Contacted<select id="pContact"></select></label>
+      <label>Signature<select id="pSign"></select></label>
+      <label>Union member<select id="pMember"></select></label>
+      <label>Position<select id="pPos"></select></label>
+      <label>Level<select id="pLevel"></select></label>
+      <label>Nationality<select id="pNat"></select></label>
+      <label>Local / foreign<select id="pLF"></select></label>
+      <label>Employment type<select id="pType"></select></label>
+      <label>Sort within department<select id="pSort">
+        <option value="name">Name A to Z</option>
+        <option value="todo">Still to do first</option>
+        <option value="id">Worker ID</option>
+        <option value="position">Position</option>
+      </select></label>
+      <label class="checkline"><input type="checkbox" id="pGroup" checked> Group by department</label>
+      <div class="fpbtns"><button id="pClear" class="ghost">Clear filters (show everyone)</button><button class="ghost" data-toggle="#pFilters">Done</button></div>
+    </div>
+    <div class="chips" id="pQuick">
+      <button data-quick="all" class="chip on">All</button>
+      <button data-quick="todo" class="chip">Still to contact</button>
+      <button data-quick="waiting" class="chip">Contacted, not signed</button>
+      <button data-quick="signed" class="chip">Signed</button>
+      <button data-quick="declined" class="chip">Didn't sign</button>
+    </div>
+    <div class="listbar">
+      <span id="pCount" class="muted small"></span>
+      <span class="spacer"></span>
+      <button id="pCollapse" class="ghost">Collapse all</button>
+      <button id="pXLSX" class="ghost">Excel</button>
+      <button id="pCSV" class="ghost">CSV</button>
+    </div>
+    <div id="pList" class="plist"></div>
   </section>
 
   <!-- ACTIVITY -->
   <section id="tab-activity" class="panel hidden">
     <div class="card">
-      <div class="toolbar">
-        <h2>Activity log</h2><span class="spacer"></span>
-        <button id="btnLogCSV">Export log CSV</button>
+      <div class="cardhead">
+        <h2>Activity log</h2>
+        <button id="btnLogCSV" class="ghost">Export CSV</button>
       </div>
+      <label class="inline">Show <select id="logFilter">
+        <option value="">Everything</option>
+        <option value="membership">Union membership</option>
+        <option value="petition">Petition</option>
+        <option value="records">Worker records</option>
+      </select></label>
       <div id="log"></div>
     </div>
   </section>
@@ -106,16 +176,17 @@
 <!-- Worker dialog -->
 <dialog id="dlgWorker">
   <form id="frmWorker" method="dialog">
-    <h2 id="dlgTitle">Worker</h2>
+    <div class="dlghead"><h2 id="dlgTitle">Worker</h2><button type="button" class="iconbtn dark" id="btnCancelX" aria-label="Close">✕</button></div>
     <div class="form">
       <label>Worker ID<input name="id" required></label>
-      <label>Name<input name="name" required></label>
+      <label>Name<input name="name" required autocapitalize="characters"></label>
       <label>Department<input name="department" list="dlDept" required></label>
       <label>Sub-department<input name="subDepartment" list="dlSub"></label>
       <label>Position<input name="position" list="dlPos"></label>
       <label>Level<input name="level" list="dlLevel"></label>
       <label>Nationality<input name="nationality" list="dlNat"></label>
       <label>Local / Foreign<select name="localForeign"><option>Local</option><option>Foreign</option></select></label>
+      <label>Gender<select name="gender"><option value="">Not set</option><option>Male</option><option>Female</option></select></label>
       <label>Hire date<input name="hireDate" type="date"></label>
       <label>Employment type<select name="employmentType"><option>Permanent</option><option>Casual</option></select></label>
       <label>Union member<select name="union"><option>Yes</option><option>No</option><option>Not recorded</option></select></label>
@@ -128,7 +199,7 @@
       <button type="button" id="btnLeaver" class="danger">Mark as leaver</button>
       <button type="button" id="btnDelete" class="link danger-text">Delete record</button>
       <span class="spacer"></span>
-      <button type="button" id="btnCancel">Cancel</button>
+      <button type="button" id="btnCancel" class="ghost">Cancel</button>
       <button type="submit" class="primary">Save</button>
     </div>
   </form>
@@ -137,22 +208,22 @@
 <!-- Settings dialog -->
 <dialog id="dlgSettings">
   <form id="frmSettings" method="dialog">
-    <h2>GitHub connection</h2>
+    <div class="dlghead"><h2>GitHub connection</h2><button type="button" class="iconbtn dark" id="btnSetX" aria-label="Close">✕</button></div>
     <p class="muted small">These settings, including the token, are kept only in this browser (localStorage). They are never written to the repository.</p>
     <div class="form">
-      <label>Owner (GitHub username)<input name="owner" required></label>
-      <label>Repository<input name="repo" required></label>
-      <label>Branch<input name="branch" required></label>
-      <label>Data file path<input name="path" required></label>
+      <label>Owner (GitHub username)<input name="owner" required autocapitalize="off"></label>
+      <label>Repository<input name="repo" required autocapitalize="off"></label>
+      <label>Branch<input name="branch" required autocapitalize="off"></label>
+      <label>Data file path<input name="path" required autocapitalize="off"></label>
       <label class="wide">Fine-grained personal access token<input name="token" type="password" autocomplete="off" placeholder="github_pat_…"></label>
     </div>
     <p id="setMsg" class="small"></p>
     <div class="dlgbtns">
       <button type="button" id="btnForget" class="link danger-text">Forget token</button>
-      <button type="button" id="btnTest">Test connection</button>
-      <button type="button" id="btnLoadFile">Open a data file…</button>
+      <button type="button" id="btnTest" class="ghost">Test connection</button>
+      <button type="button" id="btnLoadFile" class="ghost">Open a data file…</button>
       <span class="spacer"></span>
-      <button type="button" id="btnSetCancel">Close</button>
+      <button type="button" id="btnSetCancel" class="ghost">Close</button>
       <button type="submit" class="primary">Save settings</button>
     </div>
     <input type="file" id="fileInput" accept=".json,application/json" hidden>
@@ -161,7 +232,7 @@
 
 <datalist id="dlDept"></datalist><datalist id="dlSub"></datalist><datalist id="dlPos"></datalist>
 <datalist id="dlLevel"></datalist><datalist id="dlNat"></datalist>
-<div id="toast" class="toast hidden"></div>
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
 </body>
 </html>

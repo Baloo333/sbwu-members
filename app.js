@@ -7,6 +7,7 @@
 
   const LS_DATA = "sbwu.data.v1";      // working copy {data, baseSha, dirty}
   const LS_GH = "sbwu.github.v1";      // {owner, repo, branch, path, token}
+  const LS_TAB = "sbwu.tab.v1";        // last open tab
   const DEFAULT_GH = { owner: "Baloo333", repo: "sbwu-members", branch: "main", path: "data/members.json", token: "" };
 
   const $ = (s, el = document) => el.querySelector(s);
@@ -81,13 +82,13 @@
     if (!d || !Array.isArray(d.workers)) throw new Error("This file is not a member register (no workers list).");
     d.meta = d.meta || {};
     d.log = Array.isArray(d.log) ? d.log : [];
-    return d;
+    return migrate(d);
   }
   async function load() {
     let saved = null;
     try { saved = JSON.parse(localStorage.getItem(LS_DATA) || "null"); } catch {}
     if (saved && saved.dirty && saved.data) {
-      state = saved;
+      state = saved; validate(state.data);
       banner("You have changes in this browser that are not saved to GitHub yet. Press <b>Save to GitHub</b> or <b>Download data</b> to keep them.");
       return renderAll();
     }
@@ -106,7 +107,7 @@
       renderAll();
     } catch (e) {
       if (saved && saved.data) {
-        state = saved;
+        state = saved; validate(state.data);
         banner(`Showing the copy saved in this browser. The live file could not be loaded: ${esc(e.message)}`);
         return renderAll();
       }
@@ -114,6 +115,37 @@
       state = { data: { meta: {}, workers: [], log: [] }, baseSha: null, dirty: false };
       renderAll();
     }
+  }
+
+  /* ---------- gender best guess from names (always shown as a guess until you confirm it) ---------- */
+  const GN_F = new Set("ABHIRAMI ABIGAIL ADITI AFIFA AFREEN AFSEEDHA AGATHA AIMEE AISHATH AJLA AMBILI AMINATH ANN ANZHELA ASIMA ATHFA AYLA AZHOORA AZLIFA BAGAEVA BEGUM BERNADETTE CHRISTINA DEMA DIASTIWI DIMALSHA EGIDIA EMMANUELLE FALULA FATEMA FATHIMATH FATHMATH FATIMA GEETA HAIFA HANEEN HIBA HIRUNI IKA INDIRA IRINA JANEROSE JENNIFER JOHANNA KATRINA KHATUN KHOIRIYAH KUMARI LAILA LAMYA LEAH LENORA LIUBOV MAHARANI MAMTA MANAAL MANISHA MARICEL MARIE MARIYAM MARY MEILING MELISHA MONIKA NADIRA NAFHA NAIFA NASIHA NAVODYA NEHA NICOLE NIKOLAEVA NINGRUM NONGNAPAS NUHA NURHAYATI PHANITA PRATAMI PRIMAYANTHI PRIYA QOTIMAH RAHIMA RAHMANIA RASHMI RAUDHA RIFDHA RISHDHA ROSE RUNGNAPA SAFITRI SAHIBA SAJITHA SANKETIKA SANUSHA SARITA SHAZRA SHIFAH SHIFNA SHIRIN SHRUTI SITI SONIA SRIJANA SULTANA SULTHANA SUSAN THANUJA THASNEEM USWA VIPINA WANJIKU WASANA WIFRAYANTI YESSIRKEPOVA YUDEN ZAINA ZAKIA ZHULDYZ ZHULDYZAY ZULAIKHA".split(" "));
+  const GN_M = new Set("ABDIN ABDUL ABDULLA ABDULLAH ABOOBAKURU ABRAHAM ABU ADAM ADEL AFFAN AFLAH AFROJ AHAMED AHMAD AHMED AHSAN AIMAN AJITH AKASH AKBOR AKIRA AKRAM ALAM ALAMGIR ALEX ALEXANDRU ALI AMIN AMIR AMIT AMRIT ANAS ANKUSH ANSARI ANURAG ANWAR ARAFAATH ARIF ARSAD ARUN ARUNKUMAR ARVIND ASFAAM ASFAN ASHRAF ASHUTOSH ASIF ASITH ASLAM ATHFAL ATHIF ATHULA AYATHULLAH AZAD AZIZUL BABU BAGUS BAHADUR BASKAR BENEDICT BIJOY BILLAL BOQIAN BUDDIKA BUNYAAMEEN BUSTOMI CHAMINDA CHAMITH CHANAKA CHANDRA CHARAN CHARLES CHATHURANGA CHETHAN CHINTHAKA CHIRANJEEVI CHRISTIAN CHRISTOPHE CLAUDE CLIFFORD CRISPEN DALE DANUSHKA DARSHAN DAS DELAN DERAL DHANUSHKA DHARMARAJ DHARMENDRA DIDAR DIDI DILANTHA DILHAN DILSHAN DILUKSHAN DIPAK DURGESH ELAYARAJA EMDADUL ENAMUL FAHEEM FAHUD FAHUDU FAHUMY FAREED FARHAD FARHADUR FARIS FAROOQ FARUK FATHIH FAUSTO FAZLOON FRANKLIN GADIR GAFOOR GAMINI GAYASUDDIN GODWIN GOPINATH GOURANGA GOURANGO GOUTAM GRANT GUDDU GURUNG HAAROON HABIBUR HAFIZ HAIKAL HAIMIN HAKEEM HALEEM HAMDHAAN HAMDHOON HAMEED HAMEEDH HAMEEL HANEEF HAQ HARIS HARMAN HARUN HASAN HASINTHA HASSAN HAZRAT HENRY HIRDESH HIROSHI HITESH HOSAIN HOSEN HOSSAIN HOSSAN HUMAYUN HUSAIN HUSEN HUSHAM HUSSAIN IBRAHIM IDHUREES IDRIS IMAAD IMRAN IMTIYAZ IMYADH INAN IRSHAD IRUSHAD ISHAG ISLAM ISMAIL JABIR JAGATH JAGDEEP JAHANGIR JAHIRUL JAKIR JALEEL JAMAAL JAMEEL JANAKA JAZLAAN JEEVAN JILAAU JOHN JOSE JOYNAL JUSTIN JUWEL KABIR KALEGANESHVARAN KALUM KAMAL KANAGARAJ KAREEM KARTHIGEYAN KARTHIKEYAN KAWSAR KELLY KHALEEL KHALID KHALIL KHAN KHATHIM KHAYRUL KULITHA KUMAR KUMARA KURNIAWAN LAHIRU LAKMAL LAKSHAN LAKSHMAN LAL LATHEEF LESLIE LIANGLIANG LINTO MADHAVAN MADHUSANKA MADUSANKA MADUSHAN MADUSHANKA MAHADEB MAHESH MAHIR MAHIUDDIN MAHMUD MAJEED MAJID MAJUDEE MAKSHUD MALIK MALITH MAMUN MANOHAR MANOJ MARCEL MARUF MASUD MATTHEW MAURICE MAUROOF MD MENHAZ MIA MIAH MIFRAZ MIGDHAADH MILHAM MIQDAD MIRAJ MIRAZ MOHAMAMD MOHAMED MOHAMMAD MOHAMMED MOHAN MOHANRAJ MOHI MONIR MONU MOOSA MOSA MOYNAL MUHAIMIN MUHAMMAD MUKUL MULAZ MURAD MURUGESAN NAAIL NAAJIH NAASIH NABEEL NADEEM NADIM NAEEM NAIR NAJAATH NALINDA NARAYAN NARENDER NASEER NASEETH NASHEED NASHID NASIM NASIR NASOOR NASWATH NAZIM NAZMUL NAZRUL NEROJAN NEWTON NIHAD NIMAL NIRRANJAN NISHANTHA NITESH NITHIN NIZAM NIZAR NURUL NUWAN PAWAN PEZAN POLASH PRABATH PRABHAKARAN PRADEEP PRAKASH PRAKASHRAJ PRANTUS PRASAD PRASANNA PRASHANT PRATAP PRAVEJ PRIYANTHA PUBUDU PUTRA RAAIDH RABBI RABEEU RAFEEU RAFIKUL RAFIQUL RAHEEM RAHMAN RAJ RAJA RAJAN RAJEEV RAJENDRAN RAJESH RAJKUMAR RAKESH RAMESH RANA RASEL RASHEED RAUSHAN RAVI RAZZAG RAZZAK REGAN REGI REGIUS REJIN REJITH RICKY RIFSHAN RILWAN RIPON RIZA RIZAL ROBIUL ROFIQUL RUBEL RUDRESH RUSSELRAJ SADIQ SAEED SAFIQUL SAHAJALAL SAHIN SAIFUL SAIYAD SAJAN SAJEED SAJIB SAJID SAJIDU SAJIN SALEEM SALIM SALMAN SAMIR SAMOON SAMPATH SAMSUDDIN SANDEEP SANJAI SANJAYA SANJEEVA SANTHAKUMAR SATHEESH SELIM SELVARAJ SENAKA SHAALAN SHAFEEG SHAFEEQ SHAFEEU SHAFFAF SHAFIKUL SHAFIU SHAHE SHAHEER SHAHID SHAHJAHAN SHAIBAAN SHAIN SHAJIB SHAKOOR SHAMHEEZ SHAMIU SHANMUGHAN SHANTHA SHAREEF SHARIF SHERWIN SHIRFAAN SHOHEL SHOPON SHUJAAU SHYAM SHYAMAL SIDDHANT SINAN SINGH SIVANESHVARAN SIYAM SOHEL SOURAB SRIDHAR STEFANO SUBRATA SUJAN SUJIT SUJON SUMAN SUMITH SUMON SUNIL SUPUN SURAJ SURESH SURUZ SYAMSUL TANVIR TAPAS THALAAL THANGAPANDI THAPA THOHA UDDIN UJJAL ULLAH UTTAM UZZAL VARINDER VELMURUGAN VENKATESAN VIJAY VIMUKTHI VINODKUMAR XIAOJUN YASIR YOGESH YOOSUF ZAFIR ZAFRUDDIN ZAHEEN ZAHIR ZIYAN".split(" "));
+  const GN_SURN = new Set("ALAM ANSARI CHANDRA DAS DIDI GURUNG HOSAIN HOSEN HOSSAIN HOSSAN ISLAM KHAN KUMAR MIA MIAH NAIR RAHMAN RANA SHARMA SINGH THAPA UDDIN".split(" "));
+  function guessGender(name, nat) {
+    const toks = String(name || "").toUpperCase().split(/[\s.]+/).filter(Boolean);
+    if (!toks.length) return "";
+    if (toks[0] === "IDA" && toks[1] === "BAGUS") return "Male";
+    const f = toks.filter((t) => GN_F.has(t)), m = toks.filter((t) => GN_M.has(t));
+    if (f.length && !m.length) return "Female";
+    if (m.length && !f.length) {
+      // Maldivian names often end with the father's name, so an unknown first name is not safe to call male
+      if (/^MALDIV/i.test(nat || "") && !GN_M.has(toks[0])) return "";
+      if (!GN_M.has(toks[0]) && m.every((t) => GN_SURN.has(t))) return "";
+      return "Male";
+    }
+    if (f.length && m.length) {
+      if (GN_F.has(toks[0])) return "Female";
+      if (GN_M.has(toks[0])) return "Male";
+    }
+    return "";
+  }
+  /* fill in fields added after the first version of the data file */
+  function migrate(d) {
+    d.workers.forEach((w) => {
+      if (w.gender === undefined) { w.gender = guessGender(w.name, w.nationality); w.genderSource = w.gender ? "guess" : ""; }
+      if (!w.petition || typeof w.petition !== "object") w.petition = { contacted: false, signature: "" };
+    });
+    return d;
   }
 
   /* ---------- helpers ---------- */
@@ -124,6 +156,7 @@
     return y >= 0 ? Math.floor(y) : "";
   }
   const active = () => state.data.workers.filter((w) => w.status !== "Left");
+  const byId = (id) => state.data.workers.find((x) => x.id === id);
   function addLog(action, w, detail = "", extra = {}) {
     state.data.log.push({ at: nowStamp(), action, id: w.id, name: w.name, department: w.department, detail, ...extra });
   }
@@ -138,12 +171,28 @@
   function uniq(field, rows = state.data.workers) {
     return [...new Set(rows.map((w) => w[field]).filter(Boolean))].sort((a, b) => a.localeCompare(b));
   }
+  function fillSelect(sel, options, keepDefault = "") {
+    const el = $(sel), cur = el.dataset.init ? el.value : keepDefault;
+    el.innerHTML = options.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join("");
+    el.value = options.some(([v]) => v === cur) ? cur : options[0][0];
+    el.dataset.init = "1";
+  }
+  const opts = (all, values) => [["", all], ...values.map((v) => [v, v])];
+  const pet = (w) => (w.petition ||= { contacted: false, signature: "" });
+  function petState(w) {
+    const p = pet(w);
+    return p.signature === "Signed" ? "signed" : p.signature === "Declined" ? "declined" : p.contacted ? "waiting" : "todo";
+  }
+  const SIGN_LABEL = { Signed: "Signed", Declined: "Didn't sign", "": "Not yet" };
+  const genderLabel = (w) => (w.gender ? w.gender + (w.genderSource === "guess" ? " (guess)" : "") : "Not set");
 
   /* ---------- rendering ---------- */
   function renderAll() {
     fillFilters();
+    fillPetFilters();
     renderDashboard();
     renderTable();
+    renderPetition();
     renderLog();
     renderSaveState();
   }
@@ -152,6 +201,7 @@
     if (!state.data) return;
     if (state.dirty) { el.textContent = "Unsaved changes"; el.className = "pill dirty"; }
     else { el.textContent = "Saved" + (state.data.meta?.lastSaved ? " " + state.data.meta.lastSaved : ""); el.className = "pill ok"; }
+    $("#btnSave").classList.toggle("attention", !!state.dirty);
   }
   function banner(html) { const b = $("#banner"); b.innerHTML = html; b.classList.toggle("hidden", !html); }
   let toastT;
@@ -162,21 +212,24 @@
   function breakdown(rows, field, opts = {}) {
     const groups = {};
     rows.forEach((w) => { const k = w[field] || "(blank)"; (groups[k] ||= []).push(w); });
-    const list = Object.entries(groups).map(([k, ws]) => {
-      const yes = ws.filter((w) => w.union === "Yes").length;
-      return { k, n: ws.length, yes, no: ws.filter((w) => w.union === "No").length, nr: ws.filter((w) => w.union === "Not recorded").length };
-    }).sort((a, b) => b.yes - a.yes || b.n - a.n);
-    return `<table class="bars"><thead><tr><th>${esc(opts.label || field)}</th><th class="r">Workers</th><th class="r">Members</th><th class="r">Non-members</th><th class="r">Not recorded</th><th class="r">Rate</th><th></th></tr></thead><tbody>${list.map((g) =>
-      `<tr class="${opts.click ? "click" : ""}" data-field="${esc(field)}" data-val="${esc(g.k)}"><td>${esc(g.k)}</td><td class="r">${g.n}</td><td class="r">${g.yes}</td><td class="r">${g.no}</td><td class="r">${g.nr}</td><td class="r">${pct(g.yes, g.n)}</td><td><div class="bar"><span style="width:${g.n ? (100 * g.yes / g.n) : 0}%"></span></div></td></tr>`).join("")}</tbody></table>`;
+    const list = Object.entries(groups).map(([k, ws]) => ({
+      k, n: ws.length, yes: ws.filter((w) => w.union === "Yes").length,
+      no: ws.filter((w) => w.union === "No").length, nr: ws.filter((w) => w.union === "Not recorded").length,
+    })).sort((a, b) => b.yes - a.yes || b.n - a.n);
+    return `<div class="blist">${list.map((g) =>
+      `<button class="brow" ${opts.click ? `data-field="${esc(field)}" data-val="${esc(g.k)}"` : "disabled"}>
+        <span class="bname">${esc(g.k)}</span><span class="bnum"><b>${g.yes}</b> of ${g.n} · ${pct(g.yes, g.n)}</span>
+        <span class="bar"><span style="width:${g.n ? (100 * g.yes / g.n) : 0}%"></span></span>
+        <span class="bsub">${g.no} non-member${g.no === 1 ? "" : "s"}${g.nr ? `, ${g.nr} not recorded` : ""}</span></button>`).join("")}</div>`;
   }
 
   function movementHtml() {
     const log = state.data.log;
     const months = {};
     log.forEach((e) => {
-      const m = e.at.slice(0, 7);
-      const r = (months[m] ||= { join: 0, quit: 0, hire: 0, leave: 0 });
       const d = memberDelta(e);
+      if (!d && e.action !== "joiner" && e.action !== "leaver") return;
+      const r = (months[e.at.slice(0, 7)] ||= { join: 0, quit: 0, hire: 0, leave: 0 });
       if (d > 0) r.join++;
       if (d < 0) r.quit++;
       if (e.action === "joiner") r.hire++;
@@ -190,11 +243,34 @@
     };
     const s30 = since(30), s7 = since(7);
     const net = (o) => { const n = o.j - o.q; return `<b class="${n > 0 ? "up" : n < 0 ? "down" : ""}">${n > 0 ? "+" : ""}${n}</b>`; };
-    let html = `<p>Last 7 days: ${s7.j} members gained, ${s7.q} lost, net ${net(s7)}.<br>Last 30 days: ${s30.j} members gained, ${s30.q} lost, net ${net(s30)}.</p>`;
-    if (!keys.length) return html + `<p class="muted">No changes recorded yet. Ticking or unticking a worker's Member box is logged here. A member who leaves the job counts as leaving the union.</p>`;
-    html += `<table><thead><tr><th>Month</th><th class="r">Members gained</th><th class="r">Members lost</th><th class="r">Net</th><th class="r">New workers</th><th class="r">Leavers</th></tr></thead><tbody>`;
-    keys.forEach((k) => { const r = months[k], n = r.join - r.quit; html += `<tr><td>${k}</td><td class="r">${r.join}</td><td class="r">${r.quit}</td><td class="r ${n > 0 ? "up" : n < 0 ? "down" : ""}">${n > 0 ? "+" : ""}${n}</td><td class="r">${r.hire}</td><td class="r">${r.leave}</td></tr>`; });
+    let html = `<p>Last 7 days: ${s7.j} gained, ${s7.q} lost, net ${net(s7)}.<br>Last 30 days: ${s30.j} gained, ${s30.q} lost, net ${net(s30)}.</p>`;
+    if (!keys.length) return html + `<p class="muted small">No changes recorded yet. Ticking or unticking a worker's Member box is logged here. A member who leaves the job counts as leaving the union.</p>`;
+    html += `<table class="mini"><thead><tr><th>Month</th><th>Gained</th><th>Lost</th><th>Net</th><th>New staff</th><th>Leavers</th></tr></thead><tbody>`;
+    keys.forEach((k) => { const r = months[k], n = r.join - r.quit; html += `<tr><td>${k}</td><td>${r.join}</td><td>${r.quit}</td><td class="${n > 0 ? "up" : n < 0 ? "down" : ""}">${n > 0 ? "+" : ""}${n}</td><td>${r.hire}</td><td>${r.leave}</td></tr>`; });
     return html + `</tbody></table>`;
+  }
+
+  /* petition totals for a set of workers */
+  function petTotals(rows) {
+    const t = { n: rows.length, signed: 0, declined: 0, waiting: 0, todo: 0, contacted: 0 };
+    rows.forEach((w) => { t[petState(w)]++; if (pet(w).contacted) t.contacted++; });
+    return t;
+  }
+  function stackBar(t) {
+    const seg = (k, cls) => (t[k] && t.n ? `<span class="${cls}" style="width:${100 * t[k] / t.n}%"></span>` : "");
+    return `<div class="stack" role="img" aria-label="${t.signed} signed, ${t.declined} did not sign, ${t.waiting} contacted and waiting, ${t.todo} still to contact">${seg("signed", "s-signed")}${seg("declined", "s-declined")}${seg("waiting", "s-contacted")}${seg("todo", "s-todo")}</div>`;
+  }
+  function petSummaryHtml(t, who) {
+    return `<div class="psum">
+      <div class="headline"><span class="big">${t.signed}</span><span class="of">of ${t.n} ${esc(who)} signed · ${pct(t.signed, t.n)}</span></div>
+      ${stackBar(t)}
+      <div class="pstats">
+        <div class="pstat signed"><b>${t.signed}</b><span>Signed</span></div>
+        <div class="pstat contacted"><b>${t.contacted}</b><span>Contacted</span></div>
+        <div class="pstat declined"><b>${t.declined}</b><span>Didn't sign</span></div>
+        <div class="pstat todo"><b>${t.todo}</b><span>Still to contact</span></div>
+      </div>
+      <p class="muted small" style="margin:8px 0 0">${t.n - t.signed - t.declined} still to sign, of whom ${t.waiting} contacted and waiting.</p></div>`;
   }
 
   function renderDashboard() {
@@ -212,73 +288,219 @@
       kpi("Union members", yes, netLog ? `${netLog > 0 ? "+" : ""}${netLog} since tracking began` : "") +
       kpi("Non-members", no, `${nr} not recorded`) +
       kpi("Membership rate", pct(yes, a.length), "of all active workers") +
-      kpi("Rate, permanent staff", pct(permYes, perm.length), `${permYes} of ${perm.length}`) +
+      kpi("Rate, permanent", pct(permYes, perm.length), `${permYes} of ${perm.length}`) +
       kpi("Rate, local staff", pct(localYes, local.length), `${localYes} of ${local.length}`);
+    renderDashPetition();
     $("#movement").innerHTML = movementHtml();
-    $("#byLF").innerHTML = breakdown(a, "localForeign", { label: "Local / Foreign", click: true });
-    $("#byLevel").innerHTML = breakdown(a, "level", { label: "Level", click: true });
-    $("#byDept").innerHTML = breakdown(a, "department", { label: "Department", click: true });
+    $("#byLF").innerHTML = breakdown(a, "localForeign", { click: true });
+    $("#byLevel").innerHTML = breakdown(a, "level", { click: true });
+    $("#byDept").innerHTML = breakdown(a, "department", { click: true });
+  }
+  function renderDashPetition() {
+    const men = active().filter((w) => w.gender === "Male");
+    const unset = active().filter((w) => !w.gender).length;
+    $("#dashPetition").innerHTML = petSummaryHtml(petTotals(men), "active men") +
+      (unset ? `<p class="small" style="margin:6px 0 0">${unset} active worker${unset === 1 ? " has" : "s have"} no gender set and are not counted. Set them in the Petition tab.</p>` : "");
   }
 
-  const FILTERS = [
-    ["#fDept", "department", "All departments"],
-    ["#fLevel", "level", "All levels"],
-    ["#fLF", "localForeign", "Local and foreign"],
-    ["#fType", "employmentType", "Permanent and casual"],
-  ];
+  /* ---------- workers list ---------- */
   function fillFilters() {
-    FILTERS.forEach(([sel, field, all]) => {
-      const el = $(sel), cur = el.value;
-      el.innerHTML = `<option value="">${all}</option>` + uniq(field).map((v) => `<option>${esc(v)}</option>`).join("");
-      el.value = uniq(field).includes(cur) ? cur : "";
-    });
-    const u = $("#fUnion"), uc = u.value;
-    u.innerHTML = `<option value="">Members and non-members</option><option>Yes</option><option>No</option><option>Not recorded</option>`;
-    u.value = uc;
-    const s = $("#fStatus"), sc = s.value || "Active";
-    s.innerHTML = `<option value="Active">Active only</option><option value="Left">Leavers only</option><option value="all">Active and leavers</option>`;
-    s.value = sc;
+    fillSelect("#fDept", opts("All departments", uniq("department")));
+    fillSelect("#fLevel", opts("All levels", uniq("level")));
+    fillSelect("#fLF", opts("Local and foreign", uniq("localForeign")));
+    fillSelect("#fNat", opts("All nationalities", uniq("nationality")));
+    fillSelect("#fType", opts("Permanent and casual", uniq("employmentType")));
+    fillSelect("#fUnion", [["", "Members and non-members"], ["Yes", "Members"], ["No", "Non-members"], ["Not recorded", "Not recorded"]]);
+    fillSelect("#fGender", [["", "Men and women"], ["Male", "Male"], ["Female", "Female"], ["unset", "Not set"]]);
+    fillSelect("#fStatus", [["Active", "Active only"], ["Left", "Leavers only"], ["all", "Active and leavers"]], "Active");
     [["#dlDept", "department"], ["#dlSub", "subDepartment"], ["#dlPos", "position"], ["#dlLevel", "level"], ["#dlNat", "nationality"]]
       .forEach(([id, f]) => { $(id).innerHTML = uniq(f).map((v) => `<option value="${esc(v)}">`).join(""); });
   }
-
+  const W_SELECTS = { "#fDept": "department", "#fLevel": "level", "#fLF": "localForeign", "#fNat": "nationality", "#fType": "employmentType", "#fUnion": "union" };
   function filtered() {
     const q = $("#q").value.trim().toLowerCase();
-    const f = { department: $("#fDept").value, level: $("#fLevel").value, localForeign: $("#fLF").value, employmentType: $("#fType").value, union: $("#fUnion").value };
-    const st = $("#fStatus").value;
+    const st = $("#fStatus").value, g = $("#fGender").value;
+    const f = Object.entries(W_SELECTS).map(([s, k]) => [k, $(s).value]).filter(([, v]) => v);
     let rows = state.data.workers.filter((w) => {
       if (st === "Active" && w.status === "Left") return false;
       if (st === "Left" && w.status !== "Left") return false;
-      for (const k in f) if (f[k] && w[k] !== f[k]) return false;
+      for (const [k, v] of f) if (w[k] !== v) return false;
+      if (g && (g === "unset" ? w.gender : w.gender !== g)) return false;
       if (q && !`${w.id} ${w.name} ${w.position} ${w.department} ${w.subDepartment} ${w.nationality}`.toLowerCase().includes(q)) return false;
       return true;
     });
     const k = sort.key;
-    const val = (w) => (k === "years" ? Number(years(w)) || 0 : k === "id" ? (isNaN(+w.id) ? w.id : +w.id) : String(w[k] ?? ""));
-    rows.sort((a, b) => { const x = val(a), y = val(b); const c = typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y)); return sort.desc ? -c : c; });
+    const val = (w) => (k === "years" ? Number(years(w)) || 0 : k === "id" ? (isNaN(+w.id) ? w.id : +w.id) : k === "union" ? ({ Yes: 2, "Not recorded": 1 }[w.union] || 0) : String(w[k] ?? ""));
+    rows.sort((a, b) => { const x = val(a), y = val(b); const c = typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y)); return (sort.desc ? -c : c) || a.name.localeCompare(b.name); });
     return rows;
   }
+  function countFilters(selects, defaults = {}) {
+    return selects.filter((s) => $(s).value !== (defaults[s] ?? "")).length;
+  }
+  function setBadge(sel, n) { const b = $(sel); b.textContent = n; b.classList.toggle("hidden", !n); }
 
+  function wRow(w) {
+    const y = years(w);
+    return `<div class="lrow wgrid ${w.status === "Left" ? "left" : ""}" data-id="${esc(w.id)}">
+      <label class="tick"><input type="checkbox" class="member" ${w.union === "Yes" ? "checked" : ""} ${w.status === "Left" ? "disabled" : ""} aria-label="Union member: ${esc(w.name)}"><span class="tbox"></span><span>Member</span></label>
+      <div class="who"><div class="name">${esc(w.name)}</div><div class="sub">#${esc(w.id)}${w.position ? " · " + esc(w.position) : ""}</div>${w.union === "Not recorded" ? '<div class="nr">Membership not recorded</div>' : ""}</div>
+      <div class="dept"><span class="d">${esc(w.department)}</span>${w.level ? ` <span class="sub">· ${esc(w.level)}</span>` : ""}</div>
+      <div class="meta sub">${esc(w.nationality)} · ${esc(w.localForeign)} · ${esc(w.employmentType)}${w.gender ? " · " + esc(genderLabel(w)) : ""}<br>Hired ${esc(w.hireDate || "–")}${y !== "" ? ` · ${y} yr${y === 1 ? "" : "s"}` : ""}${w.status === "Left" ? ` · Left ${esc(w.leftDate)}` : ""}</div>
+      <button class="edit">Edit</button></div>`;
+  }
   function renderTable() {
     const rows = filtered();
+    renderCount(rows);
+    setBadge("#wFCount", countFilters([...Object.keys(W_SELECTS), "#fGender", "#fStatus"], { "#fStatus": "Active" }));
+    const head = `<div class="lhead wgrid"><span data-sort="union">Member</span><span data-sort="name">Name</span><span data-sort="department">Department</span><span data-sort="hireDate">Details</span><span></span></div>`;
+    const LIMIT = 400;
+    $("#wList").innerHTML = head + (rows.length ? rows.slice(0, renderLimit.w || LIMIT).map(wRow).join("") +
+      (rows.length > (renderLimit.w || LIMIT) ? `<div class="empty"><button class="ghost" id="wMore">Show all ${rows.length}</button></div>` : "")
+      : `<div class="empty">No workers match these filters.</div>`);
+    $$("#wList .lhead [data-sort]").forEach((s) => { s.classList.toggle("sorted", s.dataset.sort === sort.key); s.classList.toggle("desc", s.dataset.sort === sort.key && sort.desc); });
+  }
+  const renderLimit = { w: 0 };
+  function renderCount(rows = filtered()) {
     const yes = rows.filter((w) => w.union === "Yes").length;
-    $("#count").textContent = `${rows.length} worker${rows.length === 1 ? "" : "s"} shown, ${yes} member${yes === 1 ? "" : "s"} (${pct(yes, rows.length)})`;
-    $$("#tbl th[data-sort]").forEach((th) => { th.classList.toggle("sorted", th.dataset.sort === sort.key); th.classList.toggle("desc", th.dataset.sort === sort.key && sort.desc); });
-    $("#tbl tbody").innerHTML = rows.map((w) => `<tr class="${w.status === "Left" ? "left" : ""}" data-id="${esc(w.id)}">
-      <td class="c"><input type="checkbox" class="member" ${w.union === "Yes" ? "checked" : ""} ${w.status === "Left" ? "disabled" : ""} aria-label="Union member">${w.union === "Not recorded" ? '<div class="nr">not recorded</div>' : ""}</td>
-      <td>${esc(w.id)}</td><td>${esc(w.name)}</td><td>${esc(w.department)}</td><td>${esc(w.position)}</td><td>${esc(w.level)}</td>
-      <td>${esc(w.nationality)}</td><td>${esc(w.localForeign)}</td><td>${esc(w.hireDate)}</td><td class="r">${years(w)}</td><td>${esc(w.employmentType)}</td>
-      <td><button class="link edit">Edit</button></td></tr>`).join("");
+    $("#count").textContent = `${rows.length} worker${rows.length === 1 ? "" : "s"}, ${yes} member${yes === 1 ? "" : "s"} (${pct(yes, rows.length)})`;
   }
 
-  const ACTION_LABEL = { union_join: ["Joined union", "join"], union_leave: ["Left union", "leave"], joiner: ["New worker", ""], leaver: ["Leaver", "leave"], restored: ["Restored", ""], edited: ["Edited", ""], deleted: ["Record deleted", "leave"], saved: ["Saved", ""] };
-  function renderLog() {
-    const log = [...state.data.log].reverse();
-    $("#log").innerHTML = log.length ? log.map((e) => {
-      const [label, cls] = ACTION_LABEL[e.action] || [e.action, ""];
-      return `<div class="logitem"><time>${esc(new Date(e.at).toLocaleString())}</time><span class="tag ${cls}">${esc(label)}</span><span><b>${esc(e.name)}</b> <span class="muted">${esc(e.id)}${e.department ? " · " + esc(e.department) : ""}</span>${e.detail ? "<br><span class='small muted'>" + esc(e.detail) + "</span>" : ""}</span></div>`;
-    }).join("") : `<p class="muted">Nothing recorded yet.</p>`;
+  /* ---------- petition ---------- */
+  const P_SELECTS = { "#pDept": "department", "#pMember": "union", "#pPos": "position", "#pLevel": "level", "#pNat": "nationality", "#pLF": "localForeign", "#pType": "employmentType" };
+  let pQuick = "all";
+  const collapsed = new Set();
+  function fillPetFilters() {
+    const a = active();
+    fillSelect("#pGender", [["", "Men and women"], ["Male", "Men"], ["Female", "Women"], ["unset", "Gender not set"], ["guess", "Gender is a guess"]], "Male");
+    fillSelect("#pDept", opts("All departments", uniq("department", a)));
+    fillSelect("#pContact", [["", "Contacted or not"], ["yes", "Contacted"], ["no", "Not contacted yet"]]);
+    fillSelect("#pSign", [["", "Any signature status"], ["Signed", "Signed"], ["Declined", "Didn't sign"], ["none", "Not yet"]]);
+    fillSelect("#pMember", [["", "Members and non-members"], ["Yes", "Members"], ["No", "Non-members"], ["Not recorded", "Not recorded"]]);
+    fillSelect("#pPos", opts("All positions", uniq("position", a)));
+    fillSelect("#pLevel", opts("All levels", uniq("level", a)));
+    fillSelect("#pNat", opts("All nationalities", uniq("nationality", a)));
+    fillSelect("#pLF", opts("Local and foreign", uniq("localForeign", a)));
+    fillSelect("#pType", opts("Permanent and casual", uniq("employmentType", a)));
   }
+  /* statusToo=false gives the base set for the summary (ignores contact/signature filters) */
+  function pFiltered(statusToo = true) {
+    const q = $("#pq").value.trim().toLowerCase();
+    const g = $("#pGender").value, c = $("#pContact").value, s = $("#pSign").value;
+    const f = Object.entries(P_SELECTS).map(([sel, k]) => [k, $(sel).value]).filter(([, v]) => v);
+    const rows = active().filter((w) => {
+      for (const [k, v] of f) if (w[k] !== v) return false;
+      if (g === "unset" ? w.gender : g === "guess" ? !(w.gender && w.genderSource === "guess") : g && w.gender !== g) return false;
+      if (q && !`${w.id} ${w.name} ${w.position} ${w.department} ${w.nationality}`.toLowerCase().includes(q)) return false;
+      if (statusToo) {
+        const p = pet(w), st = petState(w);
+        if (c === "yes" && !p.contacted) return false;
+        if (c === "no" && p.contacted) return false;
+        if (s === "none" ? p.signature : s && p.signature !== s) return false;
+        if (pQuick !== "all" && st !== pQuick) return false;
+      }
+      return true;
+    });
+    const k = $("#pSort").value, order = { todo: 0, waiting: 1, declined: 2, signed: 3 };
+    const val = (w) => (k === "todo" ? order[petState(w)] : k === "id" ? (isNaN(+w.id) ? 1e9 : +w.id) : String(w[k] ?? ""));
+    rows.sort((a, b) => { const x = val(a), y = val(b); return (typeof x === "number" ? x - y : x.localeCompare(y)) || a.name.localeCompare(b.name); });
+    return rows;
+  }
+  function scopeText() {
+    const g = $("#pGender").value;
+    const who = { Male: "men", Female: "women", unset: "workers with no gender set", guess: "workers with a guessed gender" }[g] || "workers";
+    const d = $("#pDept").value;
+    const n = countFilters(Object.keys(P_SELECTS));
+    return { who: "active " + who, label: `Active ${who}${d ? " in " + d.toLowerCase() : ""}${n - (d ? 1 : 0) > 0 ? ", with filters" : ""}` };
+  }
+  function pRow(w, showDept) {
+    const p = pet(w), st = petState(w), guess = w.genderSource === "guess" && w.gender;
+    return `<div class="prow st-${st}" data-id="${esc(w.id)}">
+      <div class="who"><div class="name">${esc(w.name)}${w.union === "Yes" ? '<span class="mbadge">Member</span>' : ""}</div>
+        <div class="sub">#${esc(w.id)}${w.position ? " · " + esc(w.position) : ""}${showDept ? " · " + esc(w.department) : ""}</div></div>
+      <div class="gsel"><div class="seg ${guess ? "guess" : ""}" role="group" aria-label="Gender">
+        <button class="gbtn ${w.gender === "Male" ? "on" : ""}" data-g="Male" aria-pressed="${w.gender === "Male"}" title="Male">M</button><button class="gbtn ${w.gender === "Female" ? "on" : ""}" data-g="Female" aria-pressed="${w.gender === "Female"}" title="Female">F</button></div>
+        ${guess ? '<span class="glabel">guess</span>' : !w.gender ? '<span class="glabel unset">not set</span>' : ""}</div>
+      <div class="checks">
+        <button class="chk contact ${p.contacted ? "on" : ""}" data-act="contacted" aria-pressed="${!!p.contacted}">Contacted</button>
+        <button class="chk signed ${p.signature === "Signed" ? "on" : ""}" data-act="Signed" aria-pressed="${p.signature === "Signed"}">Signed</button>
+        <button class="chk declined ${p.signature === "Declined" ? "on" : ""}" data-act="Declined" aria-pressed="${p.signature === "Declined"}">Didn't sign</button>
+      </div></div>`;
+  }
+  function groupHead(dept, base) {
+    const t = petTotals(base.filter((w) => w.department === dept));
+    return `<span class="gname">${esc(dept)}</span><span class="gstat">${t.signed}/${t.n} signed · ${t.contacted} contacted</span>${stackBar(t)}`;
+  }
+  function renderPetSummary(base = pFiltered(false)) {
+    const sc = scopeText();
+    $("#pScope").textContent = sc.label;
+    $("#pSummary").innerHTML = petSummaryHtml(petTotals(base), sc.who);
+  }
+  function renderPetition() {
+    const base = pFiltered(false), rows = pFiltered(true);
+    renderPetSummary(base);
+    setBadge("#pFCount", countFilters([...Object.keys(P_SELECTS), "#pContact", "#pSign", "#pGender"], { "#pGender": "Male" }));
+    $$("#pQuick .chip").forEach((c) => c.classList.toggle("on", c.dataset.quick === pQuick));
+    const unset = active().filter((w) => !w.gender).length, g = $("#pGender").value;
+    const n = $("#pNotice");
+    if (unset && g === "Male") { n.innerHTML = `<span>Showing men. ${unset} with no gender set ${unset === 1 ? "is" : "are"} hidden. <b>GUESS</b> means the app guessed from the name: tap M or F to confirm.</span><button class="ghost" id="pShowUnset">Set the ${unset}</button>`; n.classList.remove("hidden"); }
+    else n.classList.add("hidden");
+    $("#pCount").textContent = `${rows.length} shown`;
+    const group = $("#pGroup").checked;
+    $("#pCollapse").classList.toggle("hidden", !group);
+    if (!rows.length) { $("#pList").innerHTML = `<div class="pflat"><div class="empty">Nobody matches these filters.</div></div>`; return; }
+    if (!group) { $("#pList").innerHTML = `<div class="pflat">${rows.map((w) => pRow(w, true)).join("")}</div>`; return; }
+    const depts = [...new Set(rows.map((w) => w.department))].sort((a, b) => a.localeCompare(b));
+    $("#pList").innerHTML = depts.map((d) => `<details class="pgroup" data-dept="${esc(d)}" ${collapsed.has(d) ? "" : "open"}>
+      <summary>${groupHead(d, base)}</summary>${rows.filter((w) => w.department === d).map((w) => pRow(w, false)).join("")}</details>`).join("");
+    $("#pCollapse").textContent = depts.every((d) => collapsed.has(d)) ? "Expand all" : "Collapse all";
+  }
+  /* after one tap: refresh that row, its group header and the totals, keep the list where it is */
+  function refreshPetRow(w) {
+    const row = $(`#pList .prow[data-id="${CSS.escape(w.id)}"]`);
+    if (row) row.outerHTML = pRow(w, !$("#pGroup").checked);
+    const base = pFiltered(false);
+    renderPetSummary(base);
+    const grp = $(`#pList .pgroup[data-dept="${CSS.escape(w.department)}"] > summary`);
+    if (grp) grp.innerHTML = groupHead(w.department, base);
+    renderDashPetition();
+  }
+  function petTap(w, act) {
+    const p = pet(w), before = `${p.contacted ? "contacted" : "not contacted"}, ${SIGN_LABEL[p.signature || ""].toLowerCase()}`;
+    if (act === "contacted") p.contacted = !p.contacted;
+    else {
+      p.signature = p.signature === act ? "" : act;
+      if (p.signature && !p.contacted) p.contacted = true; // you only know the answer after speaking to them
+    }
+    p.updated = nowStamp();
+    const after = `${p.contacted ? "contacted" : "not contacted"}, ${SIGN_LABEL[p.signature || ""].toLowerCase()}`;
+    addLog("petition", w, `Petition: ${before} → ${after}`);
+    markDirty();
+    refreshPetRow(w);
+    renderLogSoon();
+  }
+  function genderTap(w, g) {
+    const from = genderLabel(w);
+    if (w.gender === g && w.genderSource !== "guess") { w.gender = ""; w.genderSource = ""; }
+    else { w.gender = g; w.genderSource = "you"; }
+    addLog("edited", w, `Gender: ${from} → ${genderLabel(w)}`);
+    markDirty();
+    refreshPetRow(w);
+    renderLogSoon();
+  }
+
+  const ACTION_LABEL = { union_join: ["Joined union", "join"], union_leave: ["Left union", "leave"], joiner: ["New worker", ""], leaver: ["Leaver", "leave"], restored: ["Restored", ""], edited: ["Edited", ""], deleted: ["Record deleted", "leave"], saved: ["Saved", ""], petition: ["Petition", "pet"] };
+  const LOG_KIND = { membership: ["union_join", "union_leave"], petition: ["petition"], records: ["joiner", "leaver", "restored", "edited", "deleted"] };
+  function renderLog() {
+    const k = $("#logFilter").value;
+    const log = state.data.log.filter((e) => !k || LOG_KIND[k].includes(e.action)).reverse();
+    const shown = log.slice(0, 300);
+    $("#log").innerHTML = shown.length ? shown.map((e) => {
+      const [label, cls] = ACTION_LABEL[e.action] || [e.action, ""];
+      return `<div class="logitem"><time>${esc(new Date(e.at).toLocaleString())}</time><span class="tag ${cls}">${esc(label)}</span><span><b>${esc(e.name)}</b> <span class="muted small">#${esc(e.id)}${e.department ? " · " + esc(e.department) : ""}</span>${e.detail ? "<br><span class='small muted'>" + esc(e.detail) + "</span>" : ""}</span></div>`;
+    }).join("") + (log.length > shown.length ? `<p class="muted small">Showing the latest 300 of ${log.length}. Export CSV for the full log.</p>` : "") : `<p class="muted">Nothing recorded yet.</p>`;
+  }
+  let logT;
+  function renderLogSoon() { clearTimeout(logT); logT = setTimeout(renderLog, 400); }
 
   /* ---------- edits ---------- */
   function setUnion(w, yes) {
@@ -286,20 +508,16 @@
     w.union = yes ? "Yes" : "No";
     if (from !== w.union) addLog(yes ? "union_join" : "union_leave", w, `Membership ${from} → ${w.union}`);
     markDirty();
-    renderDashboard(); renderLog();
-    const el = $(`#tbl tr[data-id="${CSS.escape(w.id)}"] .nr`); if (el) el.remove();
+    renderDashboard(); renderLogSoon();
+    const el = $(`#wList .lrow[data-id="${CSS.escape(w.id)}"] .nr`); if (el) el.remove();
     renderCount();
   }
-  function renderCount() {
-    const rows = filtered(); const yes = rows.filter((w) => w.union === "Yes").length;
-    $("#count").textContent = `${rows.length} worker${rows.length === 1 ? "" : "s"} shown, ${yes} member${yes === 1 ? "" : "s"} (${pct(yes, rows.length)})`;
-  }
 
-  const FIELDS = ["id", "name", "department", "subDepartment", "position", "level", "nationality", "localForeign", "hireDate", "employmentType", "union", "status", "leftDate", "notes"];
+  const FIELDS = ["id", "name", "department", "subDepartment", "position", "level", "nationality", "localForeign", "gender", "hireDate", "employmentType", "union", "status", "leftDate", "notes"];
   function openWorker(w) {
     editingId = w ? w.id : null;
     const f = $("#frmWorker");
-    const blank = { localForeign: "Local", employmentType: "Permanent", union: "No", status: "Active", hireDate: today() };
+    const blank = { localForeign: "Local", employmentType: "Permanent", union: "No", status: "Active", hireDate: today(), gender: "" };
     FIELDS.forEach((k) => { f.elements[k].value = (w || blank)[k] ?? ""; });
     $("#dlgTitle").textContent = w ? `Edit ${w.name}` : "Add a joiner";
     $("#btnLeaver").classList.toggle("hidden", !w || w.status === "Left");
@@ -318,25 +536,28 @@
     if (v.status === "Left" && !v.leftDate) v.leftDate = today();
     if (v.status === "Active") v.leftDate = "";
     if (editingId === null) {
+      if (v.gender) v.genderSource = "you";
+      else { v.gender = guessGender(v.name, v.nationality); v.genderSource = v.gender ? "guess" : ""; }
+      v.petition = { contacted: false, signature: "" };
       state.data.workers.push(v);
       addLog("joiner", v, `${v.position || ""} ${v.employmentType}`.trim());
       if (v.union === "Yes") addLog("union_join", v, "Joined as a member");
     } else {
-      const w = state.data.workers.find((x) => x.id === editingId);
+      const w = byId(editingId);
+      if ((w.gender || "") !== v.gender) v.genderSource = v.gender ? "you" : "";
       const changes = FIELDS.filter((k) => (w[k] ?? "") !== v[k]).filter((k) => !["union", "status", "leftDate"].includes(k)).map((k) => `${k}: ${w[k] || "–"} → ${v[k] || "–"}`);
       if (w.union !== v.union) addLog(v.union === "Yes" ? "union_join" : (w.union === "Yes" ? "union_leave" : "edited"), v, `Membership ${w.union} → ${v.union}`);
-      if (w.status !== v.status) addLog(v.status === "Left" ? "leaver" : "restored", v, v.status === "Left" ? `Left ${v.leftDate}` : "Back to active");
       if (w.status !== v.status) addLog(v.status === "Left" ? "leaver" : "restored", v, v.status === "Left" ? `Left ${v.leftDate}` : "Back to active", { wasMember: v.union === "Yes" });
       if (changes.length) addLog("edited", v, changes.join("; "));
       Object.assign(w, v);
     }
     markDirty();
     $("#dlgWorker").close();
-    fillFilters(); renderAll();
+    renderAll();
     toast("Saved in this browser. Press Save to GitHub when you are ready.");
   }
   function markLeaver() {
-    const w = state.data.workers.find((x) => x.id === editingId);
+    const w = byId(editingId);
     if (!w) return;
     const d = $("#frmWorker").elements.leftDate.value || today();
     w.status = "Left"; w.leftDate = d;
@@ -345,7 +566,7 @@
     toast(`${w.name} marked as a leaver. Find them under Status: Leavers only.`);
   }
   function deleteWorker() {
-    const w = state.data.workers.find((x) => x.id === editingId);
+    const w = byId(editingId);
     if (!w) return;
     if (!window.confirm(`Delete ${w.name} (${w.id}) completely? Use this only for a record added by mistake. For someone who left, use "Mark as leaver".`)) return;
     state.data.workers = state.data.workers.filter((x) => x !== w);
@@ -357,7 +578,7 @@
   async function saveToGitHub() {
     const c = gh();
     if (!c.token) { openSettings("Add a token to save straight to GitHub, or use Download data and upload the file by hand."); return; }
-    const btn = $("#btnSave"); btn.disabled = true; btn.textContent = "Saving…";
+    const btn = $("#btnSave"), lbl = $("#btnSave span"); btn.disabled = true; lbl.textContent = "Saving…";
     try {
       const remote = await ghGet(c);
       if (remote && state.baseSha && remote.sha !== state.baseSha) {
@@ -365,18 +586,23 @@
       }
       const d = state.data;
       d.meta = { ...d.meta, lastSaved: today(), version: (Number(d.meta.version) || 0) + 1 };
-      const sha = await ghPut(c, d, remote?.sha, `Update member register (${active().filter((w) => w.union === "Yes").length} members) ${today()}`);
+      const signed = active().filter((w) => pet(w).signature === "Signed").length;
+      const sha = await ghPut(c, d, remote?.sha, `Update member register (${active().filter((w) => w.union === "Yes").length} members, ${signed} petition signatures) ${today()}`);
       state.baseSha = sha; state.dirty = false; persist();
       banner(""); toast("Saved to GitHub."); renderSaveState();
     } catch (e) {
       toast("Save failed: " + e.message);
-      banner(`Saving to GitHub failed: ${esc(e.message)}. Your changes are still kept in this browser. Check <b>Settings</b>, or use <b>Download data</b>.`);
-    } finally { btn.disabled = false; btn.textContent = "Save to GitHub"; }
+      banner(`Saving to GitHub failed: ${esc(e.message)}. Your changes are still kept in this browser. Check <b>Settings</b> (⋮ menu), or use <b>Download data</b>.`);
+    } finally { btn.disabled = false; lbl.textContent = "Save to GitHub"; }
   }
   function download(name, text, type) {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([text], { type }));
     a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function downloadBlob(name, blob) {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }
   function downloadData() {
@@ -387,8 +613,8 @@
   }
 
   /* ---------- export ---------- */
-  const EXPORT_COLS = [["Worker ID", "id"], ["Name", "name"], ["Department", "department"], ["Sub-department", "subDepartment"], ["Position", "position"], ["Level", "level"], ["Nationality", "nationality"], ["Local / Foreign", "localForeign"], ["Hire Date", "hireDate"], ["Years of Service", "years"], ["Union Member", "union"], ["Employment Type", "employmentType"], ["Status", "status"], ["Date Left", "leftDate"], ["Notes", "notes"]];
-  const exportRows = () => filtered().map((w) => EXPORT_COLS.map(([, k]) => (k === "years" ? years(w) : w[k] ?? "")));
+  const EXPORT_COLS = [["Worker ID", "id"], ["Name", "name"], ["Department", "department"], ["Sub-department", "subDepartment"], ["Position", "position"], ["Level", "level"], ["Nationality", "nationality"], ["Local / Foreign", "localForeign"], ["Gender", "genderLabel"], ["Hire Date", "hireDate"], ["Years of Service", "years"], ["Union Member", "union"], ["Employment Type", "employmentType"], ["Status", "status"], ["Date Left", "leftDate"], ["Notes", "notes"]];
+  const exportRows = () => filtered().map((w) => EXPORT_COLS.map(([, k]) => (k === "years" ? years(w) : k === "genderLabel" ? genderLabel(w) : w[k] ?? "")));
   function toCSV(head, rows) {
     const cell = (v) => { v = String(v ?? ""); return /[",\n\r]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
     return "﻿" + [head, ...rows].map((r) => r.map(cell).join(",")).join("\r\n");
@@ -398,13 +624,29 @@
     const a = active();
     const yes = a.filter((w) => w.union === "Yes").length;
     const summary = [["SBWU Member Register", ""], ["Exported", today()], ["Active workers", a.length], ["Union members", yes], ["Non-members", a.filter((w) => w.union === "No").length], ["Not recorded", a.filter((w) => w.union === "Not recorded").length], ["Membership rate", a.length ? +(yes / a.length).toFixed(4) : 0]];
-    const blob = Xlsx.build([
+    downloadBlob(`sbwu-workers-${today()}.xlsx`, Xlsx.build([
       { name: "Workers", rows: [EXPORT_COLS.map((c) => c[0]), ...exportRows()] },
       { name: "Summary", rows: summary },
       { name: "Activity log", rows: [["When", "Action", "Worker ID", "Name", "Department", "Detail"], ...state.data.log.map((e) => [e.at.replace("T", " ").slice(0, 16), (ACTION_LABEL[e.action] || [e.action])[0], e.id, e.name, e.department || "", e.detail || ""])] },
-    ]);
-    const a2 = document.createElement("a"); a2.href = URL.createObjectURL(blob); a2.download = `sbwu-workers-${today()}.xlsx`; document.body.appendChild(a2); a2.click();
-    setTimeout(() => { URL.revokeObjectURL(a2.href); a2.remove(); }, 500);
+    ]));
+  }
+  const PET_HEAD = ["Department", "Worker ID", "Name", "Position", "Level", "Gender", "Gender is a guess", "Union member", "Contacted", "Signature", "Last petition update"];
+  function petExportRows() {
+    return pFiltered(true).sort((a, b) => a.department.localeCompare(b.department) || a.name.localeCompare(b.name)).map((w) => {
+      const p = pet(w);
+      return [w.department, w.id, w.name, w.position, w.level, w.gender || "Not set", w.genderSource === "guess" && w.gender ? "Yes" : "No", w.union, p.contacted ? "Yes" : "No", SIGN_LABEL[p.signature || ""], p.updated ? p.updated.replace("T", " ").slice(0, 16) : ""];
+    });
+  }
+  function exportPetCSV() { download(`beard-petition-${today()}.csv`, toCSV(PET_HEAD, petExportRows()), "text/csv"); }
+  function exportPetXLSX() {
+    const base = pFiltered(false);
+    const depts = uniq("department", base);
+    const line = (label, t) => [label, t.n, t.signed, t.declined, t.contacted, t.todo, t.n ? +(t.signed / t.n).toFixed(4) : 0];
+    const bySheet = [["Department", "Workers", "Signed", "Didn't sign", "Contacted", "Still to contact", "Signed rate"], ...depts.map((d) => line(d, petTotals(base.filter((w) => w.department === d)))), line("TOTAL", petTotals(base))];
+    downloadBlob(`beard-petition-${today()}.xlsx`, Xlsx.build([
+      { name: "Petition list", rows: [PET_HEAD, ...petExportRows()] },
+      { name: "By department", rows: [[`Beard petition: ${scopeText().label}`, "", "", "", "", "", ""], ["Exported " + today(), "", "", "", "", "", ""], [], ...bySheet] },
+    ]));
   }
   function exportLogCSV() {
     download(`sbwu-activity-${today()}.csv`, toCSV(["When", "Action", "Worker ID", "Name", "Department", "Detail"], state.data.log.map((e) => [e.at, (ACTION_LABEL[e.action] || [e.action])[0], e.id, e.name, e.department || "", e.detail || ""])), "text/csv");
@@ -488,39 +730,94 @@
   /* ---------- events ---------- */
   function bind() {
     $$(".tab").forEach((t) => t.addEventListener("click", () => showTab(t.dataset.tab)));
-    ["#q"].forEach((s) => $(s).addEventListener("input", renderTable));
-    ["#fDept", "#fLevel", "#fLF", "#fUnion", "#fType", "#fStatus"].forEach((s) => $(s).addEventListener("change", renderTable));
-    $("#btnClear").addEventListener("click", () => { $("#q").value = ""; ["#fDept", "#fLevel", "#fLF", "#fUnion", "#fType"].forEach((s) => ($(s).value = "")); $("#fStatus").value = "Active"; renderTable(); });
-    $$("#tbl th[data-sort]").forEach((th) => th.addEventListener("click", () => { const k = th.dataset.sort; sort = { key: k, desc: sort.key === k ? !sort.desc : false }; renderTable(); }));
-    $("#tbl tbody").addEventListener("change", (e) => {
+    $$("[data-goto]").forEach((b) => b.addEventListener("click", () => showTab(b.dataset.goto)));
+
+    // header menu
+    const menu = $("#menu"), mb = $("#btnMenu");
+    mb.addEventListener("click", (e) => { e.stopPropagation(); const open = menu.classList.toggle("hidden") === false; mb.setAttribute("aria-expanded", open); });
+    document.addEventListener("click", (e) => { if (!menu.contains(e.target)) { menu.classList.add("hidden"); mb.setAttribute("aria-expanded", "false"); } });
+
+    // collapsible filter panels
+    $$("[data-toggle]").forEach((b) => b.addEventListener("click", () => {
+      const p = $(b.dataset.toggle), open = p.classList.toggle("hidden") === false;
+      if (open) window.scrollTo({ top: p.getBoundingClientRect().top + window.scrollY - 140, behavior: "smooth" });
+      $$(`[data-toggle="${b.dataset.toggle}"].filterbtn`).forEach((x) => x.setAttribute("aria-expanded", open));
+    }));
+
+    // workers
+    let qT;
+    $("#q").addEventListener("input", () => { clearTimeout(qT); qT = setTimeout(renderTable, 150); });
+    [...Object.keys(W_SELECTS), "#fGender", "#fStatus"].forEach((s) => $(s).addEventListener("change", renderTable));
+    $("#wSort").addEventListener("change", () => { const [k, d] = $("#wSort").value.split(":"); sort = { key: k, desc: d === "desc" }; renderTable(); });
+    $("#btnClear").addEventListener("click", () => { $("#q").value = ""; [...Object.keys(W_SELECTS), "#fGender"].forEach((s) => ($(s).value = "")); $("#fStatus").value = "Active"; renderTable(); });
+    $("#wList").addEventListener("click", (e) => {
+      const s = e.target.closest(".lhead [data-sort]");
+      if (s) { const k = s.dataset.sort; sort = { key: k, desc: sort.key === k ? !sort.desc : k === "union" }; renderTable(); return; }
+      if (e.target.id === "wMore") { renderLimit.w = 1e9; renderTable(); return; }
+      if (e.target.closest(".edit")) { const w = byId(e.target.closest(".lrow").dataset.id); if (w) openWorker(w); }
+    });
+    $("#wList").addEventListener("change", (e) => {
       if (!e.target.classList.contains("member")) return;
-      const id = e.target.closest("tr").dataset.id;
-      const w = state.data.workers.find((x) => x.id === id);
+      const w = byId(e.target.closest(".lrow").dataset.id);
       if (w) setUnion(w, e.target.checked);
     });
-    $("#tbl tbody").addEventListener("click", (e) => {
-      if (!e.target.classList.contains("edit")) return;
-      const w = state.data.workers.find((x) => x.id === e.target.closest("tr").dataset.id);
-      if (w) openWorker(w);
-    });
     document.addEventListener("click", (e) => {
-      const tr = e.target.closest(".bars tr.click"); if (!tr) return;
+      const b = e.target.closest(".brow[data-field]"); if (!b) return;
       const map = { department: "#fDept", level: "#fLevel", localForeign: "#fLF" };
-      const sel = map[tr.dataset.field]; if (!sel) return;
-      $("#btnClear").click(); $(sel).value = tr.dataset.val; showTab("workers"); renderTable();
+      const sel = map[b.dataset.field]; if (!sel) return;
+      $("#btnClear").click(); $(sel).value = b.dataset.val; showTab("workers"); renderTable();
     });
     $("#btnAdd").addEventListener("click", () => openWorker(null));
     $("#frmWorker").addEventListener("submit", saveWorker);
     $("#btnCancel").addEventListener("click", () => $("#dlgWorker").close());
+    $("#btnCancelX").addEventListener("click", () => $("#dlgWorker").close());
     $("#btnLeaver").addEventListener("click", markLeaver);
     $("#btnDelete").addEventListener("click", deleteWorker);
-    $("#btnSave").addEventListener("click", saveToGitHub);
-    $("#btnDownload").addEventListener("click", downloadData);
     $("#btnCSV").addEventListener("click", exportCSV);
     $("#btnXLSX").addEventListener("click", exportXLSX);
+
+    // petition
+    let pT;
+    $("#pq").addEventListener("input", () => { clearTimeout(pT); pT = setTimeout(renderPetition, 150); });
+    [...Object.keys(P_SELECTS), "#pGender", "#pContact", "#pSign", "#pSort", "#pGroup"].forEach((s) => $(s).addEventListener("change", renderPetition));
+    $("#pQuick").addEventListener("click", (e) => { const c = e.target.closest(".chip"); if (!c) return; pQuick = c.dataset.quick; renderPetition(); });
+    $("#pClear").addEventListener("click", () => {
+      $("#pq").value = ""; [...Object.keys(P_SELECTS), "#pGender", "#pContact", "#pSign"].forEach((s) => ($(s).value = ""));
+      pQuick = "all"; renderPetition(); toast("Filters cleared: showing everyone, men and women.");
+    });
+    $("#pNotice").addEventListener("click", (e) => {
+      if (e.target.id !== "pShowUnset") return;
+      $("#pGender").value = "unset"; pQuick = "all"; renderPetition(); window.scrollTo({ top: 0, behavior: "smooth" });
+      toast("Showing workers with no gender set. Tap M or F on each.");
+    });
+    $("#pCollapse").addEventListener("click", () => {
+      const groups = $$("#pList .pgroup"), allClosed = groups.every((g) => !g.open);
+      groups.forEach((g) => { g.open = allClosed; if (allClosed) collapsed.delete(g.dataset.dept); else collapsed.add(g.dataset.dept); });
+      $("#pCollapse").textContent = allClosed ? "Collapse all" : "Expand all";
+    });
+    $("#pList").addEventListener("toggle", (e) => {
+      const g = e.target; if (!g.classList || !g.classList.contains("pgroup")) return;
+      if (g.open) collapsed.delete(g.dataset.dept); else collapsed.add(g.dataset.dept);
+    }, true);
+    $("#pList").addEventListener("click", (e) => {
+      const row = e.target.closest(".prow"); if (!row) return;
+      const w = byId(row.dataset.id); if (!w) return;
+      const c = e.target.closest(".chk"); if (c) return petTap(w, c.dataset.act);
+      const g = e.target.closest(".gbtn"); if (g) return genderTap(w, g.dataset.g);
+    });
+    $("#pCSV").addEventListener("click", exportPetCSV);
+    $("#pXLSX").addEventListener("click", exportPetXLSX);
+
+    // activity
+    $("#logFilter").addEventListener("change", renderLog);
     $("#btnLogCSV").addEventListener("click", exportLogCSV);
-    $("#btnSettings").addEventListener("click", () => openSettings());
+
+    // save, download, settings
+    $("#btnSave").addEventListener("click", saveToGitHub);
+    $("#btnDownload").addEventListener("click", () => { menu.classList.add("hidden"); downloadData(); });
+    $("#btnSettings").addEventListener("click", () => { menu.classList.add("hidden"); openSettings(); });
     $("#btnSetCancel").addEventListener("click", () => $("#dlgSettings").close());
+    $("#btnSetX").addEventListener("click", () => $("#dlgSettings").close());
     $("#btnTest").addEventListener("click", testConnection);
     $("#btnForget").addEventListener("click", () => { const c = gh(); c.token = ""; setGh(c); $("#frmSettings").elements.token.value = ""; $("#setMsg").textContent = "Token removed from this browser."; });
     $("#frmSettings").addEventListener("submit", async (e) => {
@@ -540,10 +837,13 @@
     });
   }
   function showTab(name) {
-    $$(".tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === name));
+    $$(".tab").forEach((t) => { const on = t.dataset.tab === name; t.classList.toggle("active", on); t.setAttribute("aria-selected", on); });
     $$(".panel").forEach((p) => p.classList.toggle("hidden", p.id !== `tab-${name}`));
+    try { localStorage.setItem(LS_TAB, name); } catch {}
+    window.scrollTo({ top: 0 });
   }
 
   bind();
+  try { const t = localStorage.getItem(LS_TAB); if (t && $(`#tab-${t}`)) showTab(t); } catch {}
   load();
 })();
