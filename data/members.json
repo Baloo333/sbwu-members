@@ -4,7 +4,7 @@
   "createdFrom": "Combined workbook, Member Register sheet",
   "created": "2026-12-12",
   "lastSaved": "2026-12-12",
-  "version": 5
+  "version": 6
  },
  "workers": [
   {
@@ -1232,8 +1232,8 @@
    "status": "Active",
    "leftDate": "",
    "notes": "",
-   "gender": "",
-   "genderSource": "",
+   "gender": "Male",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -8558,8 +8558,8 @@
    "status": "Active",
    "leftDate": "",
    "notes": "",
-   "gender": "",
-   "genderSource": "",
+   "gender": "Male",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -11154,8 +11154,8 @@
    "status": "Active",
    "leftDate": "",
    "notes": "Union status not recorded for casual workers",
-   "gender": "",
-   "genderSource": "",
+   "gender": "Male",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -11792,8 +11792,8 @@
    "status": "Active",
    "leftDate": "",
    "notes": "Union status not recorded for casual workers",
-   "gender": "",
-   "genderSource": "",
+   "gender": "Male",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -12188,8 +12188,8 @@
    "status": "Active",
    "leftDate": "",
    "notes": "Union status not recorded for casual workers",
-   "gender": "",
-   "genderSource": "",
+   "gender": "Male",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -12364,8 +12364,8 @@
    "status": "Active",
    "leftDate": "",
    "notes": "Union status not recorded for casual workers",
-   "gender": "",
-   "genderSource": "",
+   "gender": "Male",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -12716,8 +12716,8 @@
    "status": "Active",
    "leftDate": "",
    "notes": "Union status not recorded for casual workers",
-   "gender": "",
-   "genderSource": "",
+   "gender": "Male",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -15324,6 +15324,62 @@
    "name": "ZULAIKHA ASIMA",
    "department": "HOUSEKEEPING",
    "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:32:19.502Z",
+   "action": "edited",
+   "id": "C0170",
+   "name": "HAPPY",
+   "department": "ENGINEERING",
+   "detail": "Gender: Not set → Male"
+  },
+  {
+   "at": "2026-12-12T09:32:22.165Z",
+   "action": "edited",
+   "id": "C0205",
+   "name": "MUNA MIYA",
+   "department": "ENGINEERING",
+   "detail": "Gender: Not set → Male"
+  },
+  {
+   "at": "2026-12-12T09:32:37.143Z",
+   "action": "edited",
+   "id": "C0253",
+   "name": "SITAL RAI",
+   "department": "ISLAND RANGERS",
+   "detail": "Gender: Not set → Male"
+  },
+  {
+   "at": "2026-12-12T09:32:38.054Z",
+   "action": "edited",
+   "id": "C0105",
+   "name": "AKTER HOSSAIN",
+   "department": "WASTE TO WEALTH",
+   "detail": "Gender: Not set → Male"
+  },
+  {
+   "at": "2026-12-12T09:32:39.078Z",
+   "action": "edited",
+   "id": "C0005",
+   "name": "MANA ROY",
+   "department": "HOUSEKEEPING",
+   "detail": "Gender: Not set → Male"
+  },
+  {
+   "at": "2026-12-12T09:32:40.478Z",
+   "action": "edited",
+   "id": "958",
+   "name": "DILU",
+   "department": "GARDEN",
+   "detail": "Gender: Not set → Male"
+  },
+  {
+   "at": "2026-12-12T09:32:41.917Z",
+   "action": "edited",
+   "id": "2661",
+   "name": "VIMONMAS DEEKLANG",
+   "department": "FOOD & BEVERAGE - SERVICE",
+   "detail": "Gender: Not set → Male"
   }
  ]
 }
