@@ -4,7 +4,7 @@
   "createdFrom": "Combined workbook, Member Register sheet",
   "created": "2026-12-12",
   "lastSaved": "2026-12-12",
-  "version": 8
+  "version": 9
  },
  "workers": [
   {
@@ -991,7 +991,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -4071,7 +4071,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -4159,7 +4159,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -4489,7 +4489,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -4555,7 +4555,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -4929,7 +4929,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -5149,7 +5149,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -5479,7 +5479,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -5765,7 +5765,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -6095,7 +6095,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -6183,7 +6183,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -6667,7 +6667,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -6733,7 +6733,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -6997,7 +6997,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -7063,7 +7063,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -7107,7 +7107,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -7151,7 +7151,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -7195,7 +7195,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -7239,7 +7239,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -7393,7 +7393,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -8229,7 +8229,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -8515,7 +8515,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -8537,7 +8537,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -8625,7 +8625,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -8845,7 +8845,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -8889,7 +8889,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -8911,7 +8911,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -8933,7 +8933,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -8999,7 +8999,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -9109,7 +9109,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -9175,7 +9175,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -9351,7 +9351,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -9417,7 +9417,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -9483,7 +9483,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -9681,7 +9681,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -9879,7 +9879,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -9945,7 +9945,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -10077,7 +10077,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -10121,7 +10121,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -10363,7 +10363,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -10407,7 +10407,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -10473,7 +10473,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -10517,7 +10517,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -10627,7 +10627,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -10847,7 +10847,7 @@
    "leftDate": "",
    "notes": "Joined after May 2026 list",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -11551,7 +11551,7 @@
    "leftDate": "",
    "notes": "Level DYNO A on Secumo casual payroll: counted as casual to match the PDF total of 121 (guess, please confirm); Union status not recorded for casual workers",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -13751,7 +13751,7 @@
    "leftDate": "",
    "notes": "Union status not recorded for casual workers",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -14126,6 +14126,382 @@
    "id": "1998",
    "name": "SANKETIKA SOLANKI",
    "department": "EXECUTIVE OFFICE",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:50:44.694Z",
+   "action": "edited",
+   "id": "2270",
+   "name": "MARY JOSE",
+   "department": "FINANCE",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:50:45.334Z",
+   "action": "edited",
+   "id": "2796",
+   "name": "MELISHA DSOUZA",
+   "department": "FINANCE",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:50:49.446Z",
+   "action": "edited",
+   "id": "2750",
+   "name": "ADITI SHARMA",
+   "department": "FOOD & BEVERAGE - PRODUCTION",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:50:49.990Z",
+   "action": "edited",
+   "id": "2502",
+   "name": "DIMALSHA MADUSHAN LENORA ROBELGE",
+   "department": "FOOD & BEVERAGE - PRODUCTION",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:50:50.822Z",
+   "action": "edited",
+   "id": "2499",
+   "name": "FATHIMATH JILAAU NASHEED",
+   "department": "FOOD & BEVERAGE - PRODUCTION",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:50:51.422Z",
+   "action": "edited",
+   "id": "2433",
+   "name": "HIRUNI NAVODYA MALDENIYAGE",
+   "department": "FOOD & BEVERAGE - PRODUCTION",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:50:52.151Z",
+   "action": "edited",
+   "id": "2626",
+   "name": "MAYA RAHMANIA",
+   "department": "FOOD & BEVERAGE - PRODUCTION",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:50:55.903Z",
+   "action": "edited",
+   "id": "2522",
+   "name": "TSHERING YUDEN",
+   "department": "WELLNESS",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:50:56.734Z",
+   "action": "edited",
+   "id": "2517",
+   "name": "TSHERING DEMA",
+   "department": "WELLNESS",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:50:57.294Z",
+   "action": "edited",
+   "id": "2729",
+   "name": "TATI NURHAYATI",
+   "department": "WELLNESS",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:50:57.846Z",
+   "action": "edited",
+   "id": "2694",
+   "name": "RUNGNAPA SAELEE",
+   "department": "WELLNESS",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:50:58.438Z",
+   "action": "edited",
+   "id": "2719",
+   "name": "NI KOMANG NOVIE PRIMAYANTHI",
+   "department": "WELLNESS",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:50:59.110Z",
+   "action": "edited",
+   "id": "2809",
+   "name": "NI KADEK ARI WIFRAYANTI",
+   "department": "WELLNESS",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:51:00.094Z",
+   "action": "edited",
+   "id": "2705",
+   "name": "DIASTIWI QOSNUL QOTIMAH",
+   "department": "WELLNESS",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:51:03.622Z",
+   "action": "edited",
+   "id": "2771",
+   "name": "ABHIRAMI AMBILI",
+   "department": "WELLNESS",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:51:05.734Z",
+   "action": "edited",
+   "id": "2127",
+   "name": "AISHATH AZHOORA AHMED",
+   "department": "SONEVA NAMOONA",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:51:07.286Z",
+   "action": "edited",
+   "id": "2498",
+   "name": "JOHANNA DALE LEONHARDT",
+   "department": "SCIENCE & CONSERVATION",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:51:07.766Z",
+   "action": "edited",
+   "id": "2798",
+   "name": "AYLA MADINE KROON",
+   "department": "SCIENCE & CONSERVATION",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:51:08.286Z",
+   "action": "edited",
+   "id": "2036",
+   "name": "AISHATH AHMED NAEEM",
+   "department": "SCIENCE & CONSERVATION",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:51:09.935Z",
+   "action": "edited",
+   "id": "2666",
+   "name": "JENNIFER ROSE HARLOW",
+   "department": "SALES & MARKETING",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:51:10.407Z",
+   "action": "edited",
+   "id": "2768",
+   "name": "ANZHELA BAGAEVA",
+   "department": "SALES & MARKETING",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:51:10.942Z",
+   "action": "edited",
+   "id": "2122",
+   "name": "AISHATH ALI",
+   "department": "SALES & MARKETING",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:51:11.662Z",
+   "action": "edited",
+   "id": "2511",
+   "name": "MARIE ANN RAYOS PITA",
+   "department": "RETAIL",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:51:13.470Z",
+   "action": "edited",
+   "id": "2789",
+   "name": "VIPINA UNNI",
+   "department": "RESERVATIONS",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:51:14.446Z",
+   "action": "edited",
+   "id": "2697",
+   "name": "LAILA AIT EL HADJ",
+   "department": "RESERVATIONS",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:51:15.118Z",
+   "action": "edited",
+   "id": "2662",
+   "name": "KATRINA BARAYOGA ABRIAM",
+   "department": "RESERVATIONS",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:51:15.662Z",
+   "action": "edited",
+   "id": "2217",
+   "name": "JANEROSE NYOTA OCHOYA",
+   "department": "RESERVATIONS",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:51:16.198Z",
+   "action": "edited",
+   "id": "2802",
+   "name": "INDIRA MAHARANI",
+   "department": "RESERVATIONS",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:51:16.710Z",
+   "action": "edited",
+   "id": "2696",
+   "name": "APRI SETIA NINGRUM",
+   "department": "RESERVATIONS",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:51:17.374Z",
+   "action": "edited",
+   "id": "2179",
+   "name": "AMINATH RAUDHA",
+   "department": "RESERVATIONS",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:51:17.862Z",
+   "action": "edited",
+   "id": "2381",
+   "name": "AISHATH ATHFA SHAREEF",
+   "department": "RESERVATIONS",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:51:18.542Z",
+   "action": "edited",
+   "id": "2716",
+   "name": "AGATHA EMMANUELLE MERCADO MACAM",
+   "department": "RESERVATIONS",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:51:20.246Z",
+   "action": "edited",
+   "id": "2310",
+   "name": "AMINATH HANEEN SIDDEEG",
+   "department": "MEDIA & COMMUNICATIONS",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:51:20.886Z",
+   "action": "edited",
+   "id": "806",
+   "name": "MARIYAM SHIFNA",
+   "department": "MALE' OFFICE",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:51:21.415Z",
+   "action": "edited",
+   "id": "2114",
+   "name": "MARIYAM LAYANATH ABDUL LATHEEF",
+   "department": "MALE' OFFICE",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:51:23.774Z",
+   "action": "edited",
+   "id": "2781",
+   "name": "ZHULDYZAY YESSIRKEPOVA",
+   "department": "LIFE",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:51:24.590Z",
+   "action": "edited",
+   "id": "2659",
+   "name": "ZHULDYZ BERDALY",
+   "department": "LIFE",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:51:26.351Z",
+   "action": "edited",
+   "id": "2530",
+   "name": "SONIA DIMER BUSTOMI",
+   "department": "LIFE",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:51:33.806Z",
+   "action": "edited",
+   "id": "2440",
+   "name": "NUHA MOHAMED",
+   "department": "LIFE",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:51:34.446Z",
+   "action": "edited",
+   "id": "2736",
+   "name": "NONGNAPAS BOONTO",
+   "department": "LIFE",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:51:34.903Z",
+   "action": "edited",
+   "id": "2804",
+   "name": "NICOLE ANN MIEL",
+   "department": "LIFE",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:51:35.407Z",
+   "action": "edited",
+   "id": "2820",
+   "name": "MARIYAM MANAAL MUMTHAAZ",
+   "department": "LIFE",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:51:35.839Z",
+   "action": "edited",
+   "id": "2373",
+   "name": "LIUBOV BOTINA",
+   "department": "LIFE",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:51:36.718Z",
+   "action": "edited",
+   "id": "2733",
+   "name": "HUANG MEILING",
+   "department": "LIFE",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:51:37.374Z",
+   "action": "edited",
+   "id": "2049",
+   "name": "FATHMATH SAMA",
+   "department": "LIFE",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:51:37.998Z",
+   "action": "edited",
+   "id": "2699",
+   "name": "FATHIMATH SHAZRA",
+   "department": "LIFE",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:51:38.366Z",
+   "action": "edited",
+   "id": "C0339",
+   "name": "FATHIMATH RIFDHA RASHEED",
+   "department": "LIFE",
    "detail": "Gender: Female (guess) → Female"
   }
  ]
