@@ -4,7 +4,7 @@
   "createdFrom": "Combined workbook, Member Register sheet",
   "created": "2026-12-12",
   "lastSaved": "2026-12-12",
-  "version": 7
+  "version": 8
  },
  "workers": [
   {
@@ -3807,7 +3807,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -6645,7 +6645,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -14111,6 +14111,22 @@
    "name": "KHYODA YALUNG",
    "department": "WELLNESS",
    "detail": "Gender: Not set → Female"
+  },
+  {
+   "at": "2026-12-12T09:50:06.302Z",
+   "action": "edited",
+   "id": "2422",
+   "name": "NAFHA ABDUL LATHEEF",
+   "department": "EXECUTIVE OFFICE",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:50:07.253Z",
+   "action": "edited",
+   "id": "1998",
+   "name": "SANKETIKA SOLANKI",
+   "department": "EXECUTIVE OFFICE",
+   "detail": "Gender: Female (guess) → Female"
   }
  ]
 }
