@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SBWU Member Register</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>SBWU Member Register</h1>
+    <span id="saveState" class="pill">Loading…</span>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="dashboard" role="tab">Dashboard</button>
+    <button class="tab" data-tab="workers" role="tab">Workers</button>
+    <button class="tab" data-tab="activity" role="tab">Activity</button>
+  </nav>
+  <div class="actions">
+    <button id="btnSave" class="primary" title="Commit the register to the GitHub repository">Save to GitHub</button>
+    <button id="btnDownload" title="Download members.json to upload by hand">Download data</button>
+    <button id="btnSettings" title="GitHub connection settings">Settings</button>
+  </div>
+</header>
+
+<div id="banner" class="banner hidden"></div>
+
+<main>
+  <!-- DASHBOARD -->
+  <section id="tab-dashboard" class="panel">
+    <div class="kpis" id="kpis"></div>
+    <div class="grid2">
+      <div class="card">
+        <h2>Membership movement</h2>
+        <p class="muted small">From the activity log in this register. Counts start when the app was first used.</p>
+        <div id="movement"></div>
+      </div>
+      <div class="card">
+        <h2>Local and foreign</h2>
+        <div id="byLF"></div>
+        <h2 class="mt">By level</h2>
+        <div id="byLevel"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>By department</h2>
+      <p class="muted small">Active workers only. Click a department to open its workers.</p>
+      <div id="byDept"></div>
+    </div>
+  </section>
+
+  <!-- WORKERS -->
+  <section id="tab-workers" class="panel hidden">
+    <div class="toolbar">
+      <input id="q" type="search" placeholder="Search name, ID, position…" aria-label="Search">
+      <select id="fDept" aria-label="Department"></select>
+      <select id="fLevel" aria-label="Level"></select>
+      <select id="fLF" aria-label="Local or foreign"></select>
+      <select id="fUnion" aria-label="Membership"></select>
+      <select id="fType" aria-label="Employment type"></select>
+      <select id="fStatus" aria-label="Status"></select>
+      <button id="btnClear" class="link">Clear filters</button>
+    </div>
+    <div class="toolbar">
+      <span id="count" class="muted"></span>
+      <span class="spacer"></span>
+      <button id="btnAdd" class="primary">+ Add joiner</button>
+      <button id="btnCSV">Export CSV</button>
+      <button id="btnXLSX">Export Excel</button>
+    </div>
+    <div class="tablewrap">
+      <table id="tbl">
+        <thead><tr>
+          <th data-sort="union" class="c">Member</th>
+          <th data-sort="id">ID</th>
+          <th data-sort="name">Name</th>
+          <th data-sort="department">Department</th>
+          <th data-sort="position">Position</th>
+          <th data-sort="level">Level</th>
+          <th data-sort="nationality">Nationality</th>
+          <th data-sort="localForeign">Local / Foreign</th>
+          <th data-sort="hireDate">Hire date</th>
+          <th data-sort="years" class="r">Years</th>
+          <th data-sort="employmentType">Type</th>
+          <th></th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ACTIVITY -->
+  <section id="tab-activity" class="panel hidden">
+    <div class="card">
+      <div class="toolbar">
+        <h2>Activity log</h2><span class="spacer"></span>
+        <button id="btnLogCSV">Export log CSV</button>
+      </div>
+      <div id="log"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Worker dialog -->
+<dialog id="dlgWorker">
+  <form id="frmWorker" method="dialog">
+    <h2 id="dlgTitle">Worker</h2>
+    <div class="form">
+      <label>Worker ID<input name="id" required></label>
+      <label>Name<input name="name" required></label>
+      <label>Department<input name="department" list="dlDept" required></label>
+      <label>Sub-department<input name="subDepartment" list="dlSub"></label>
+      <label>Position<input name="position" list="dlPos"></label>
+      <label>Level<input name="level" list="dlLevel"></label>
+      <label>Nationality<input name="nationality" list="dlNat"></label>
+      <label>Local / Foreign<select name="localForeign"><option>Local</option><option>Foreign</option></select></label>
+      <label>Hire date<input name="hireDate" type="date"></label>
+      <label>Employment type<select name="employmentType"><option>Permanent</option><option>Casual</option></select></label>
+      <label>Union member<select name="union"><option>Yes</option><option>No</option><option>Not recorded</option></select></label>
+      <label>Status<select name="status"><option>Active</option><option>Left</option></select></label>
+      <label>Date left<input name="leftDate" type="date"></label>
+      <label class="wide">Notes<textarea name="notes" rows="2"></textarea></label>
+    </div>
+    <p id="dlgErr" class="err"></p>
+    <div class="dlgbtns">
+      <button type="button" id="btnLeaver" class="danger">Mark as leaver</button>
+      <button type="button" id="btnDelete" class="link danger-text">Delete record</button>
+      <span class="spacer"></span>
+      <button type="button" id="btnCancel">Cancel</button>
+      <button type="submit" class="primary">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Settings dialog -->
+<dialog id="dlgSettings">
+  <form id="frmSettings" method="dialog">
+    <h2>GitHub connection</h2>
+    <p class="muted small">These settings, including the token, are kept only in this browser (localStorage). They are never written to the repository.</p>
+    <div class="form">
+      <label>Owner (GitHub username)<input name="owner" required></label>
+      <label>Repository<input name="repo" required></label>
+      <label>Branch<input name="branch" required></label>
+      <label>Data file path<input name="path" required></label>
+      <label class="wide">Fine-grained personal access token<input name="token" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+    </div>
+    <p id="setMsg" class="small"></p>
+    <div class="dlgbtns">
+      <button type="button" id="btnForget" class="link danger-text">Forget token</button>
+      <button type="button" id="btnTest">Test connection</button>
+      <button type="button" id="btnLoadFile">Open a data file…</button>
+      <span class="spacer"></span>
+      <button type="button" id="btnSetCancel">Close</button>
+      <button type="submit" class="primary">Save settings</button>
+    </div>
+    <input type="file" id="fileInput" accept=".json,application/json" hidden>
+  </form>
+</dialog>
+
+<datalist id="dlDept"></datalist><datalist id="dlSub"></datalist><datalist id="dlPos"></datalist>
+<datalist id="dlLevel"></datalist><datalist id="dlNat"></datalist>
+<div id="toast" class="toast hidden"></div>
+<script src="app.js"></script>
+</body>
+</html>
