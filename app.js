@@ -373,6 +373,8 @@
     const a = active();
     fillSelect("#pGender", [["", "Men and women"], ["Male", "Men"], ["Female", "Women"], ["unset", "Gender not set"], ["guess", "Gender is a guess"]], "Male");
     fillSelect("#pDept", opts("All departments", uniq("department", a)));
+    fillSelect("#pDeptQuick", opts("All departments", uniq("department", a)));
+    $("#pDeptQuick").value = $("#pDept").value;
     fillSelect("#pContact", [["", "Contacted or not"], ["yes", "Contacted"], ["no", "Not contacted yet"]]);
     fillSelect("#pSign", [["", "Any signature status"], ["Signed", "Signed"], ["Declined", "Didn't sign"], ["none", "Not yet"]]);
     fillSelect("#pMember", [["", "Members and non-members"], ["Yes", "Members"], ["No", "Non-members"], ["Not recorded", "Not recorded"]]);
@@ -416,7 +418,7 @@
     const p = pet(w), st = petState(w), guess = w.genderSource === "guess" && w.gender;
     return `<div class="prow st-${st}" data-id="${esc(w.id)}">
       <div class="who"><div class="name">${esc(w.name)}${w.union === "Yes" ? '<span class="mbadge">Member</span>' : ""}</div>
-        <div class="sub">#${esc(w.id)}${w.position ? " · " + esc(w.position) : ""}${showDept ? " · " + esc(w.department) : ""}</div></div>
+        <div class="sub"><span class="dtag">${esc(w.department || "No department")}</span> #${esc(w.id)}${w.position ? " · " + esc(w.position) : ""}</div></div>
       <div class="gsel"><div class="seg ${guess ? "guess" : ""}" role="group" aria-label="Gender">
         <button class="gbtn ${w.gender === "Male" ? "on" : ""}" data-g="Male" aria-pressed="${w.gender === "Male"}" title="Male">M</button><button class="gbtn ${w.gender === "Female" ? "on" : ""}" data-g="Female" aria-pressed="${w.gender === "Female"}" title="Female">F</button></div>
         ${guess ? '<span class="glabel">guess</span>' : !w.gender ? '<span class="glabel unset">not set</span>' : ""}</div>
@@ -439,6 +441,7 @@
     const base = pFiltered(false), rows = pFiltered(true);
     renderPetSummary(base);
     setBadge("#pFCount", countFilters([...Object.keys(P_SELECTS), "#pContact", "#pSign", "#pGender"], { "#pGender": "Male" }));
+    $("#pDeptQuick").value = $("#pDept").value;
     $$("#pQuick .chip").forEach((c) => c.classList.toggle("on", c.dataset.quick === pQuick));
     const unset = active().filter((w) => !w.gender).length, g = $("#pGender").value;
     const n = $("#pNotice");
@@ -803,8 +806,10 @@
       const row = e.target.closest(".prow"); if (!row) return;
       const w = byId(row.dataset.id); if (!w) return;
       const c = e.target.closest(".chk"); if (c) return petTap(w, c.dataset.act);
+      if (e.target.closest(".dtag") && w.department) { $("#pDept").value = $("#pDept").value === w.department ? "" : w.department; renderPetition(); toast($("#pDept").value ? `Showing ${w.department} only. Tap the department again to show all.` : "Showing all departments."); return; }
       const g = e.target.closest(".gbtn"); if (g) return genderTap(w, g.dataset.g);
     });
+    $("#pDeptQuick").addEventListener("change", () => { $("#pDept").value = $("#pDeptQuick").value; renderPetition(); });
     $("#pCSV").addEventListener("click", exportPetCSV);
     $("#pXLSX").addEventListener("click", exportPetXLSX);
 

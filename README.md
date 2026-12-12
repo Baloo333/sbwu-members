@@ -11,7 +11,8 @@ Built for phones first: a tab bar along the bottom, big tick boxes, cards instea
   - **Gender**: M / F buttons on each row. The app pre-filled a best guess from the first name (500 male, 97 female, 29 left blank where the name was not clear). A guess is shown in a pale button with the word **GUESS**; tap M or F to confirm it or change it. Tap a confirmed choice again to clear it.
   - The list opens showing **men only**, because the petition is about the beard rule. Workers with no gender set are hidden from that view; press **Set the …** to go through them. **Filters**, **Clear filters** shows everyone.
   - Filters on every column: gender, department, contacted, signature, union member, position, level, nationality, local/foreign, permanent/casual, plus search and quick chips (Still to contact, Contacted not signed, Signed, Didn't sign).
-  - **Excel** / **CSV** export the filtered petition list, with a by-department summary sheet in the Excel file.
+  - Every row shows the worker's **department** as a tag. Pick a department from the **All departments** box next to the search (or tap a row's department tag) to show only that department; tap the tag again, or pick All departments, to show everyone. Search also matches department names.
+  - **Excel** / **CSV** export the filtered petition list, with a by-department summary sheet in the Excel file. Department is the first column of the export, so you can filter by it in Excel.
 - **Export**: the filtered table to Excel (.xlsx, with a summary and activity log sheet) or CSV.
 - **Activity**: every change is logged with date and time.
 
