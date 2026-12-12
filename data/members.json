@@ -4,7 +4,7 @@
   "createdFrom": "Combined workbook, Member Register sheet",
   "created": "2026-12-12",
   "lastSaved": "2026-12-12",
-  "version": 10
+  "version": 11
  },
  "workers": [
   {
@@ -3741,7 +3741,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -8295,7 +8295,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -9527,7 +9527,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -10275,7 +10275,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Female",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -14854,6 +14854,38 @@
    "id": "2754",
    "name": "AFIFA MOHAMMED",
    "department": "FOOD & BEVERAGE - SERVICE",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:53:02.831Z",
+   "action": "edited",
+   "id": "1970",
+   "name": "ROLLY HADDEN THANUJA JAYAWARDENE",
+   "department": "FOOD & BEVERAGE - PRODUCTION",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:53:04.319Z",
+   "action": "edited",
+   "id": "2792",
+   "name": "SANUSHA NILAKSHANA EDERAGE DON",
+   "department": "FOOD & BEVERAGE - PRODUCTION",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:53:04.807Z",
+   "action": "edited",
+   "id": "2739",
+   "name": "ZAKIA MIDA",
+   "department": "FOOD & BEVERAGE - PRODUCTION",
+   "detail": "Gender: Female (guess) → Female"
+  },
+  {
+   "at": "2026-12-12T09:53:06.295Z",
+   "action": "edited",
+   "id": "2631",
+   "name": "MONIKA GURUNG",
+   "department": "FOOD & BEVERAGE - PRODUCTION",
    "detail": "Gender: Female (guess) → Female"
   }
  ]
