@@ -4,7 +4,7 @@
   "createdFrom": "Combined workbook, Member Register sheet",
   "created": "2026-12-12",
   "lastSaved": "2026-12-12",
-  "version": 6
+  "version": 7
  },
  "workers": [
   {
@@ -5170,8 +5170,8 @@
    "status": "Active",
    "leftDate": "",
    "notes": "",
-   "gender": "",
-   "genderSource": "",
+   "gender": "Female",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -6160,8 +6160,8 @@
    "status": "Active",
    "leftDate": "",
    "notes": "",
-   "gender": "",
-   "genderSource": "",
+   "gender": "Female",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -6886,8 +6886,8 @@
    "status": "Active",
    "leftDate": "",
    "notes": "",
-   "gender": "",
-   "genderSource": "",
+   "gender": "Female",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -8822,8 +8822,8 @@
    "status": "Active",
    "leftDate": "",
    "notes": "",
-   "gender": "",
-   "genderSource": "",
+   "gender": "Female",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -11792,8 +11792,8 @@
    "status": "Active",
    "leftDate": "",
    "notes": "Union status not recorded for casual workers",
-   "gender": "",
-   "genderSource": "",
+   "gender": "Male",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -14071,6 +14071,46 @@
    "department": "EXECUTIVE OFFICE",
    "detail": "Left 2026-12-12",
    "wasMember": false
+  },
+  {
+   "at": "2026-12-12T09:48:55.126Z",
+   "action": "edited",
+   "id": "2687",
+   "name": "SOFA HUSSAIN",
+   "department": "LIFE",
+   "detail": "Gender: Not set → Female"
+  },
+  {
+   "at": "2026-12-12T09:48:57.605Z",
+   "action": "edited",
+   "id": "2380",
+   "name": "THIP-AKSORN WONGSUTTHIKUL",
+   "department": "LIFE",
+   "detail": "Gender: Not set → Female"
+  },
+  {
+   "at": "2026-12-12T09:49:00.598Z",
+   "action": "edited",
+   "id": "2218",
+   "name": "LANY REGALA VARGAS",
+   "department": "RESERVATIONS",
+   "detail": "Gender: Not set → Female"
+  },
+  {
+   "at": "2026-12-12T09:49:02.397Z",
+   "action": "edited",
+   "id": "C0105",
+   "name": "AKTER HOSSAIN",
+   "department": "WASTE TO WEALTH",
+   "detail": "Gender: Not set → Male"
+  },
+  {
+   "at": "2026-12-12T09:49:04.349Z",
+   "action": "edited",
+   "id": "2478",
+   "name": "KHYODA YALUNG",
+   "department": "WELLNESS",
+   "detail": "Gender: Not set → Female"
   }
  ]
 }
