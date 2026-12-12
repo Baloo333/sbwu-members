@@ -4,7 +4,7 @@
   "createdFrom": "Combined workbook, Member Register sheet",
   "created": "2026-12-12",
   "lastSaved": "2026-12-12",
-  "version": 1
+  "version": 2
  },
  "workers": [
   {
@@ -7681,7 +7681,7 @@
    "nationality": "MALDIVES",
    "localForeign": "Local",
    "hireDate": "2026-03-28",
-   "union": "No",
+   "union": "Yes",
    "employmentType": "Permanent",
    "status": "Active",
    "leftDate": "",
@@ -10024,5 +10024,14 @@
    "notes": "Union status not recorded for casual workers"
   }
  ],
- "log": []
+ "log": [
+  {
+   "at": "2026-12-12T07:18:23.356Z",
+   "action": "union_join",
+   "id": "2805",
+   "name": "ALI VALIYYU HANEEF",
+   "department": "RESERVATIONS",
+   "detail": "Membership No → Yes"
+  }
+ ]
 }
