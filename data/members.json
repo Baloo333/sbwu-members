@@ -4,7 +4,7 @@
   "createdFrom": "Combined workbook, Member Register sheet",
   "created": "2026-12-12",
   "lastSaved": "2026-12-12",
-  "version": 18
+  "version": 19
  },
  "workers": [
   {
@@ -63,8 +63,8 @@
    "hireDate": "1995-10-10",
    "union": "No",
    "employmentType": "Permanent",
-   "status": "Active",
-   "leftDate": "",
+   "status": "Left",
+   "leftDate": "2026-12-12",
    "notes": "Same name as ID 2206 (different person, see Data Issues)",
    "gender": "Male",
    "genderSource": "you",
@@ -4903,8 +4903,8 @@
    "hireDate": "2020-12-30",
    "union": "Yes",
    "employmentType": "Permanent",
-   "status": "Active",
-   "leftDate": "",
+   "status": "Left",
+   "leftDate": "2026-12-12",
    "notes": "",
    "gender": "Male",
    "genderSource": "you",
@@ -7057,7 +7057,7 @@
    "nationality": "MALDIVES",
    "localForeign": "Local",
    "hireDate": "2023-04-23",
-   "union": "No",
+   "union": "Yes",
    "employmentType": "Permanent",
    "status": "Active",
    "leftDate": "",
@@ -7983,8 +7983,8 @@
    "hireDate": "2024-02-05",
    "union": "Yes",
    "employmentType": "Permanent",
-   "status": "Active",
-   "leftDate": "",
+   "status": "Left",
+   "leftDate": "2026-12-12",
    "notes": "",
    "gender": "Male",
    "genderSource": "you",
@@ -8357,8 +8357,8 @@
    "hireDate": "2024-05-24",
    "union": "Yes",
    "employmentType": "Permanent",
-   "status": "Active",
-   "leftDate": "",
+   "status": "Left",
+   "leftDate": "2026-12-12",
    "notes": "",
    "gender": "Male",
    "genderSource": "you",
@@ -18775,6 +18775,82 @@
    "name": "ABDUL HAKEEM ABDUL KAREEM",
    "department": "FOOD & BEVERAGE - PRODUCTION",
    "detail": "Gender: Male (guess) → Male"
+  },
+  {
+   "at": "2026-12-12T10:15:14.105Z",
+   "action": "leaver",
+   "id": "2177",
+   "name": "MOHAMED WISHAN",
+   "department": "LIFE",
+   "detail": "Left 2026-12-12 (was a union member)",
+   "wasMember": true
+  },
+  {
+   "at": "2026-12-12T10:15:21.069Z",
+   "action": "union_leave",
+   "id": "2603",
+   "name": "MOHAMED AHSAN",
+   "department": "LIFE",
+   "detail": "Membership Yes → No"
+  },
+  {
+   "at": "2026-12-12T10:15:22.842Z",
+   "action": "union_join",
+   "id": "2603",
+   "name": "MOHAMED AHSAN",
+   "department": "LIFE",
+   "detail": "Membership No → Yes"
+  },
+  {
+   "at": "2026-12-12T10:15:24.913Z",
+   "action": "leaver",
+   "id": "2603",
+   "name": "MOHAMED AHSAN",
+   "department": "LIFE",
+   "detail": "Left 2026-12-12 (was a union member)",
+   "wasMember": true
+  },
+  {
+   "at": "2026-12-12T10:15:37.570Z",
+   "action": "union_leave",
+   "id": "2639",
+   "name": "HUSSAIN FAROOQ",
+   "department": "HOUSEKEEPING",
+   "detail": "Membership Yes → No"
+  },
+  {
+   "at": "2026-12-12T10:15:42.778Z",
+   "action": "union_join",
+   "id": "2639",
+   "name": "HUSSAIN FAROOQ",
+   "department": "HOUSEKEEPING",
+   "detail": "Membership No → Yes"
+  },
+  {
+   "at": "2026-12-12T10:15:44.778Z",
+   "action": "leaver",
+   "id": "2639",
+   "name": "HUSSAIN FAROOQ",
+   "department": "HOUSEKEEPING",
+   "detail": "Left 2026-12-12 (was a union member)",
+   "wasMember": true
+  },
+  {
+   "at": "2026-12-12T10:15:56.769Z",
+   "action": "leaver",
+   "id": "76",
+   "name": "ABOOBAKURU YOOSUF",
+   "department": "LIFE",
+   "detail": "Left 2026-12-12",
+   "wasMember": false
+  },
+  {
+   "at": "2026-12-12T10:16:08.930Z",
+   "action": "union_join",
+   "id": "2499",
+   "name": "FATHIMATH JILAAU NASHEED",
+   "department": "FOOD & BEVERAGE - PRODUCTION",
+   "detail": "Membership No → Yes"
   }
  ]
 }
