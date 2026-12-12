@@ -4,7 +4,7 @@
   "createdFrom": "Combined workbook, Member Register sheet",
   "created": "2026-12-12",
   "lastSaved": "2026-12-12",
-  "version": 4
+  "version": 5
  },
  "workers": [
   {
@@ -2681,8 +2681,8 @@
    "hireDate": "2013-12-27",
    "union": "No",
    "employmentType": "Permanent",
-   "status": "Active",
-   "leftDate": "",
+   "status": "Left",
+   "leftDate": "2026-12-12",
    "notes": "Same name as ID 2584 (different person, see Data Issues)",
    "gender": "Male",
    "genderSource": "guess",
@@ -14053,6 +14053,15 @@
    "name": "IBRAHIM SHAIBAAN KHALID",
    "department": "RESERVATIONS",
    "detail": "Gender: Male (guess) → Male"
+  },
+  {
+   "at": "2026-12-12T09:46:23.063Z",
+   "action": "leaver",
+   "id": "1584",
+   "name": "IBRAHIM ATHIF",
+   "department": "HOUSEKEEPING",
+   "detail": "Left 2026-12-12",
+   "wasMember": false
   }
  ]
 }
