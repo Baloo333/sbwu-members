@@ -4,7 +4,7 @@
   "createdFrom": "Combined workbook, Member Register sheet",
   "created": "2026-12-12",
   "lastSaved": "2026-12-12",
-  "version": 3
+  "version": 4
  },
  "workers": [
   {
@@ -5523,7 +5523,7 @@
    "leftDate": "",
    "notes": "",
    "gender": "Male",
-   "genderSource": "guess",
+   "genderSource": "you",
    "petition": {
     "contacted": false,
     "signature": ""
@@ -14045,6 +14045,14 @@
    "name": "IBAA MOHAMED",
    "department": "LIFE",
    "detail": "Gender: Not set → Female"
+  },
+  {
+   "at": "2026-12-12T09:45:52.847Z",
+   "action": "edited",
+   "id": "2276",
+   "name": "IBRAHIM SHAIBAAN KHALID",
+   "department": "RESERVATIONS",
+   "detail": "Gender: Male (guess) → Male"
   }
  ]
 }
