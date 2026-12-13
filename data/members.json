@@ -3,8 +3,8 @@
   "title": "SBWU Member Register",
   "createdFrom": "Combined workbook, Member Register sheet",
   "created": "2026-12-12",
-  "lastSaved": "2026-12-12",
-  "version": 21
+  "lastSaved": "2026-12-13",
+  "version": 22
  },
  "workers": [
   {
@@ -1601,7 +1601,7 @@
    "nationality": "MALDIVES",
    "localForeign": "Local",
    "hireDate": "2007-12-01",
-   "union": "No",
+   "union": "Yes",
    "employmentType": "Permanent",
    "status": "Active",
    "leftDate": "",
@@ -18889,6 +18889,14 @@
    "name": "ALI MAHID",
    "department": "HOUSEKEEPING",
    "detail": "Petition: contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-13T05:12:56.350Z",
+   "action": "union_join",
+   "id": "1155",
+   "name": "ABDULLA SAMIR",
+   "department": "FOOD & BEVERAGE - SERVICE",
+   "detail": "Membership No → Yes"
   }
  ]
 }
