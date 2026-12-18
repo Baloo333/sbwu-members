@@ -4,7 +4,7 @@
   "createdFrom": "Combined workbook, Member Register sheet",
   "created": "2026-12-12",
   "lastSaved": "2026-12-18",
-  "version": 31
+  "version": 32
  },
  "workers": [
   {
@@ -1578,8 +1578,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-18T17:47:08.767Z"
    }
   },
   {
@@ -1914,8 +1915,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-18T17:48:00.384Z"
    }
   },
   {
@@ -2469,8 +2471,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-18T17:47:07.122Z"
    }
   },
   {
@@ -19668,6 +19671,30 @@
    "id": "958",
    "name": "DILU",
    "department": "GARDEN",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-18T17:47:07.122Z",
+   "action": "petition",
+   "id": "1539",
+   "name": "AMIR ABDULLA",
+   "department": "ENGINEERING",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-18T17:47:08.767Z",
+   "action": "petition",
+   "id": "1125",
+   "name": "ALI RIZA",
+   "department": "ENGINEERING",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-18T17:48:00.384Z",
+   "action": "petition",
+   "id": "1316",
+   "name": "ABDULLA MALIK",
+   "department": "ENGINEERING",
    "detail": "Petition: not contacted, not yet → contacted, signed"
   }
  ]
