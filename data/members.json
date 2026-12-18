@@ -4,7 +4,7 @@
   "createdFrom": "Combined workbook, Member Register sheet",
   "created": "2026-12-12",
   "lastSaved": "2026-12-18",
-  "version": 34
+  "version": 35
  },
  "workers": [
   {
@@ -760,8 +760,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-18T18:40:47.653Z"
    }
   },
   {
@@ -914,8 +915,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-18T18:19:52.358Z"
    }
   },
   {
@@ -1339,8 +1341,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-18T18:39:03.904Z"
    }
   },
   {
@@ -1653,8 +1656,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-18T18:27:11.509Z"
    }
   },
   {
@@ -2637,8 +2641,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-18T18:19:06.006Z"
    }
   },
   {
@@ -3555,8 +3560,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-18T18:37:40.391Z"
    }
   },
   {
@@ -5884,8 +5890,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-18T18:29:34.709Z"
    }
   },
   {
@@ -5928,8 +5935,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-18T18:17:05.166Z"
    }
   },
   {
@@ -6087,8 +6095,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-18T18:34:56.708Z"
    }
   },
   {
@@ -6797,8 +6806,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-18T18:38:23.173Z"
    }
   },
   {
@@ -8149,8 +8159,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-18T18:17:10.945Z"
    }
   },
   {
@@ -8237,8 +8248,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-18T18:27:41.555Z"
    }
   },
   {
@@ -8568,8 +8580,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-18T18:16:39.357Z"
    }
   },
   {
@@ -8678,8 +8691,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-18T18:26:06.873Z"
    }
   },
   {
@@ -8856,8 +8870,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-18T18:18:32.678Z"
    }
   },
   {
@@ -9189,8 +9204,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-18T18:29:44.482Z"
    }
   },
   {
@@ -9543,8 +9559,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-18T18:23:48.969Z"
    }
   },
   {
@@ -9565,8 +9582,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-18T18:40:28.404Z"
    }
   },
   {
@@ -10137,8 +10155,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-18T18:15:41.738Z"
    }
   },
   {
@@ -19882,6 +19901,174 @@
    "id": "2271",
    "name": "THOHA HUSSAIN",
    "department": "FOOD & BEVERAGE - SERVICE",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-18T18:15:41.739Z",
+   "action": "petition",
+   "id": "2776",
+   "name": "GERRYD RICKY FERNANDO",
+   "department": "FOOD & BEVERAGE - SERVICE",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-18T18:16:39.357Z",
+   "action": "petition",
+   "id": "2652",
+   "name": "MD AZIZUL HAQUE",
+   "department": "FOOD & BEVERAGE - SERVICE",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-18T18:17:05.166Z",
+   "action": "petition",
+   "id": "2332",
+   "name": "RAJEEV CHATHANATH PADMANABHAN NAIR",
+   "department": "FOOD & BEVERAGE - SERVICE",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-18T18:17:10.945Z",
+   "action": "petition",
+   "id": "2609",
+   "name": "RASEL MIAH",
+   "department": "FOOD & BEVERAGE - SERVICE",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-18T18:18:32.678Z",
+   "action": "petition",
+   "id": "2682",
+   "name": "SURUZ TALUKDER",
+   "department": "FOOD & BEVERAGE - SERVICE",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-18T18:19:06.006Z",
+   "action": "petition",
+   "id": "1564",
+   "name": "ABDUL HAKEEM ABDUL KAREEM",
+   "department": "FOOD & BEVERAGE - PRODUCTION",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-18T18:19:52.358Z",
+   "action": "petition",
+   "id": "759",
+   "name": "ALAM MIAH",
+   "department": "FOOD & BEVERAGE - PRODUCTION",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-18T18:23:48.969Z",
+   "action": "petition",
+   "id": "2734",
+   "name": "DHANUSHKA PRADEEP KUMARA PANWILAWATHTHE WITHARANAL",
+   "department": "FOOD & BEVERAGE - PRODUCTION",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-18T18:26:06.873Z",
+   "action": "petition",
+   "id": "2663",
+   "name": "HE LIANGLIANG",
+   "department": "FOOD & BEVERAGE - PRODUCTION",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-18T18:27:11.509Z",
+   "action": "petition",
+   "id": "1166",
+   "name": "JOYNAL ABDIN",
+   "department": "FOOD & BEVERAGE - PRODUCTION",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-18T18:27:41.555Z",
+   "action": "petition",
+   "id": "2619",
+   "name": "KARTHIKEYAN THANGARAJU",
+   "department": "FOOD & BEVERAGE - PRODUCTION",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-18T18:29:34.709Z",
+   "action": "petition",
+   "id": "2316",
+   "name": "MANOJ MURALEEDHARAN NAIR KANNAMKARA VEEDU",
+   "department": "FOOD & BEVERAGE - PRODUCTION",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-18T18:29:44.482Z",
+   "action": "petition",
+   "id": "2715",
+   "name": "MARCEL CHRISTIAN",
+   "department": "FOOD & BEVERAGE - PRODUCTION",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-18T18:34:56.708Z",
+   "action": "petition",
+   "id": "2364",
+   "name": "RAMESH MURUGESAN",
+   "department": "FOOD & BEVERAGE - PRODUCTION",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-18T18:37:40.391Z",
+   "action": "petition",
+   "id": "1934",
+   "name": "RUPASINGHE ARACHCHIGE DON DILANTHA PRABATH",
+   "department": "FOOD & BEVERAGE - PRODUCTION",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-18T18:38:23.173Z",
+   "action": "petition",
+   "id": "2439",
+   "name": "SENAKA SAMPATH KUMARA HERATH MUDIYANSELAGE",
+   "department": "FOOD & BEVERAGE - PRODUCTION",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-18T18:39:03.904Z",
+   "action": "petition",
+   "id": "994",
+   "name": "SUBRATA CHANDRA DAS",
+   "department": "FOOD & BEVERAGE - PRODUCTION",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-18T18:40:24.933Z",
+   "action": "petition",
+   "id": "2735",
+   "name": "SUJON HOSSAIN",
+   "department": "FOOD & BEVERAGE - PRODUCTION",
+   "detail": "Petition: not contacted, not yet → contacted, not yet"
+  },
+  {
+   "at": "2026-12-18T18:40:27.252Z",
+   "action": "petition",
+   "id": "2735",
+   "name": "SUJON HOSSAIN",
+   "department": "FOOD & BEVERAGE - PRODUCTION",
+   "detail": "Petition: contacted, not yet → not contacted, not yet"
+  },
+  {
+   "at": "2026-12-18T18:40:28.404Z",
+   "action": "petition",
+   "id": "2735",
+   "name": "SUJON HOSSAIN",
+   "department": "FOOD & BEVERAGE - PRODUCTION",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-18T18:40:47.653Z",
+   "action": "petition",
+   "id": "609",
+   "name": "SUMITH KARUNATHILAKA RAJAPAKSAGE",
+   "department": "FOOD & BEVERAGE - PRODUCTION",
    "detail": "Petition: not contacted, not yet → contacted, signed"
   }
  ]
