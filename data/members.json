@@ -4,7 +4,7 @@
   "createdFrom": "Combined workbook, Member Register sheet",
   "created": "2026-12-12",
   "lastSaved": "2026-12-18",
-  "version": 30
+  "version": 31
  },
  "workers": [
   {
@@ -1246,8 +1246,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-18T17:37:07.065Z"
    }
   },
   {
@@ -1711,8 +1712,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-18T17:25:00.123Z"
    }
   },
   {
@@ -5243,8 +5245,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-18T17:24:50.991Z"
    }
   },
   {
@@ -19641,6 +19644,30 @@
    "id": "2566",
    "name": "MOHAMED RAAIDH MUKHUTHAR",
    "department": "INFORMATION TECHNOLOGY",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-18T17:24:50.991Z",
+   "action": "petition",
+   "id": "2213",
+   "name": "ADAM NASWATH",
+   "department": "GARDEN",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-18T17:25:00.123Z",
+   "action": "petition",
+   "id": "1240",
+   "name": "YASIR RASHAAD",
+   "department": "GARDEN",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-18T17:37:07.065Z",
+   "action": "petition",
+   "id": "958",
+   "name": "DILU",
+   "department": "GARDEN",
    "detail": "Petition: not contacted, not yet → contacted, signed"
   }
  ]
