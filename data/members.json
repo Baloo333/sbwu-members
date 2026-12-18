@@ -4,7 +4,7 @@
   "createdFrom": "Combined workbook, Member Register sheet",
   "created": "2026-12-12",
   "lastSaved": "2026-12-18",
-  "version": 27
+  "version": 28
  },
  "workers": [
   {
@@ -601,8 +601,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-18T17:23:18.662Z"
    }
   },
   {
@@ -2776,8 +2777,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-18T17:11:43.752Z"
    }
   },
   {
@@ -5174,8 +5176,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-18T17:23:20.345Z"
    }
   },
   {
@@ -5262,8 +5265,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-18T17:23:19.144Z"
    }
   },
   {
@@ -5571,8 +5575,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-18T17:23:30.994Z"
    }
   },
   {
@@ -6262,8 +6267,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-18T17:23:51.867Z"
    }
   },
   {
@@ -6306,8 +6312,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-18T17:23:33.365Z"
    }
   },
   {
@@ -7519,8 +7526,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-18T17:04:44.643Z"
    }
   },
   {
@@ -7541,8 +7549,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-18T17:04:44.277Z"
    }
   },
   {
@@ -8934,8 +8943,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-18T17:23:30.043Z"
    }
   },
   {
@@ -10632,8 +10642,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-18T17:23:22.166Z"
    }
   },
   {
@@ -19533,6 +19544,94 @@
    "id": "1384",
    "name": "MD SOHEL",
    "department": "HOUSEKEEPING",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-18T17:04:44.277Z",
+   "action": "petition",
+   "id": "2540",
+   "name": "REJITH RUSSELRAJ",
+   "department": "HOUSEKEEPING",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-18T17:04:44.643Z",
+   "action": "petition",
+   "id": "2539",
+   "name": "SAJIN SANTHAKUMAR",
+   "department": "HOUSEKEEPING",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-18T17:11:43.752Z",
+   "action": "petition",
+   "id": "1601",
+   "name": "SALIM ABDUL RAHMAN",
+   "department": "SONEVA IN AQUA",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-18T17:23:18.662Z",
+   "action": "petition",
+   "id": "507",
+   "name": "ABDULLA RASHEED",
+   "department": "RESERVATIONS",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-18T17:23:19.144Z",
+   "action": "petition",
+   "id": "2219",
+   "name": "AHAMED SAJEED M CASSIM",
+   "department": "RESERVATIONS",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-18T17:23:20.345Z",
+   "action": "petition",
+   "id": "2214",
+   "name": "AHMED HAMEEL",
+   "department": "RESERVATIONS",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-18T17:23:22.166Z",
+   "action": "petition",
+   "id": "2805",
+   "name": "ALI VALIYYU HANEEF",
+   "department": "RESERVATIONS",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-18T17:23:30.043Z",
+   "action": "petition",
+   "id": "2695",
+   "name": "IBRAHIM SHAFIU",
+   "department": "RESERVATIONS",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-18T17:23:30.994Z",
+   "action": "petition",
+   "id": "2276",
+   "name": "IBRAHIM SHAIBAAN KHALID",
+   "department": "RESERVATIONS",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-18T17:23:33.365Z",
+   "action": "petition",
+   "id": "2386",
+   "name": "MOHAMED JUNOODH",
+   "department": "RESERVATIONS",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-18T17:23:51.867Z",
+   "action": "petition",
+   "id": "2382",
+   "name": "NAGI AHMED MAKHLOUF AHMED SHAALAN",
+   "department": "RESERVATIONS",
    "detail": "Petition: not contacted, not yet → contacted, signed"
   }
  ]
