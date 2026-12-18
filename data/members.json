@@ -4,7 +4,7 @@
   "createdFrom": "Combined workbook, Member Register sheet",
   "created": "2026-12-12",
   "lastSaved": "2026-12-18",
-  "version": 28
+  "version": 29
  },
  "workers": [
   {
@@ -7795,8 +7795,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-18T17:24:23.324Z"
    }
   },
   {
@@ -19632,6 +19633,14 @@
    "id": "2382",
    "name": "NAGI AHMED MAKHLOUF AHMED SHAALAN",
    "department": "RESERVATIONS",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-18T17:24:23.324Z",
+   "action": "petition",
+   "id": "2566",
+   "name": "MOHAMED RAAIDH MUKHUTHAR",
+   "department": "INFORMATION TECHNOLOGY",
    "detail": "Petition: not contacted, not yet → contacted, signed"
   }
  ]
