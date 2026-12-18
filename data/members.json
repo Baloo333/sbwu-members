@@ -4,7 +4,7 @@
   "createdFrom": "Combined workbook, Member Register sheet",
   "created": "2026-12-12",
   "lastSaved": "2026-12-18",
-  "version": 32
+  "version": 33
  },
  "workers": [
   {
@@ -1114,8 +1114,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-18T18:03:45.264Z"
    }
   },
   {
@@ -2272,8 +2273,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Declined",
+    "updated": "2026-12-18T18:01:12.248Z"
    }
   },
   {
@@ -7957,8 +7959,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-18T18:04:56.490Z"
    }
   },
   {
@@ -9128,8 +9131,9 @@
    "gender": "Male",
    "genderSource": "you",
    "petition": {
-    "contacted": false,
-    "signature": ""
+    "contacted": true,
+    "signature": "Signed",
+    "updated": "2026-12-18T18:03:19.472Z"
    }
   },
   {
@@ -19695,6 +19699,38 @@
    "id": "1316",
    "name": "ABDULLA MALIK",
    "department": "ENGINEERING",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-18T18:01:12.248Z",
+   "action": "petition",
+   "id": "1479",
+   "name": "ABDULLA SABAH",
+   "department": "FOOD & BEVERAGE - PRODUCTION",
+   "detail": "Petition: not contacted, not yet → contacted, didn't sign"
+  },
+  {
+   "at": "2026-12-18T18:03:19.472Z",
+   "action": "petition",
+   "id": "2711",
+   "name": "IBRAHIM RAMEEZ",
+   "department": "FOOD & BEVERAGE - PRODUCTION",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-18T18:03:45.264Z",
+   "action": "petition",
+   "id": "868",
+   "name": "MOHAMED SHAHID",
+   "department": "FOOD & BEVERAGE - PRODUCTION",
+   "detail": "Petition: not contacted, not yet → contacted, signed"
+  },
+  {
+   "at": "2026-12-18T18:04:56.490Z",
+   "action": "petition",
+   "id": "2585",
+   "name": "MOHAMED AFFAN",
+   "department": "FOOD & BEVERAGE - PRODUCTION",
    "detail": "Petition: not contacted, not yet → contacted, signed"
   }
  ]
